@@ -1,4 +1,4 @@
-/* Enna Samayal — replacement script.js */
+/* Enna Samayal — script.js (Version 2: smarter ingredient recognition) */
 (() => {
   "use strict";
 
@@ -11,44 +11,83 @@
     return;
   }
 
+  // Every ingredient the site can recognise, with English, Tamil and Tanglish names.
   const aliases = {
-    rice:["rice","basmati"],
-    tomato:["tomato","tomatoes"],
-    onion:["onion","onions"],
-    potato:["potato","potatoes"],
+    rice:["rice","raw rice","ponni","sona masoori","basmati","arisi"],
+    tomato:["tomato","tomatoes","thakkali"],
+    onion:["onion","onions","vengayam","shallot","shallots","small onion","small onions","sambar onion","sambar onions"],
+    potato:["potato","potatoes","urulai kizhangu","urulaikizhangu","urulai"],
     carrot:["carrot","carrots"],
     beans:["green beans","beans"],
-    peas:["green peas","peas"],
-    spinach:["spinach","palak"],
-    egg:["egg","eggs"],
-    chicken:["chicken"],
-    coconut:["coconut","grated coconut"],
-    lentils:["lentil","lentils","dal","dhal","toor dal","moong dal"],
-    chickpeas:["chickpea","chickpeas","chana","chole"],
-    dosa_batter:["dosa batter","idli batter","batter"],
+    peas:["green peas","peas","pattani","pachai pattani"],
+    spinach:["spinach","palak","keerai"],
+    egg:["egg","eggs","muttai"],
+    chicken:["chicken","kozhi"],
+    coconut:["coconut","grated coconut","thengai"],
+    lentils:["lentil","lentils","dal","dhal","paruppu"],
+    toor_dal:["toor dal","tur dal","toor dhal","thuvaram paruppu","arhar dal","pigeon peas"],
+    moong_dal:["moong dal","mung dal","moong dhal","pasi paruppu"],
+    urad_dal:["urad dal","urad dhal","ulundu","ulundhu","ulutham paruppu"],
+    chana_dal:["chana dal","kadalai paruppu","bengal gram"],
+    chickpeas:["chickpea","chickpeas","chana","chole","kondai kadalai"],
+    dosa_batter:["dosa batter","idli batter","batter","dosa mix"],
     bread:["bread"],
-    lemon:["lemon","lemons"],
-    garlic:["garlic"],
-    ginger:["ginger"],
-    capsicum:["capsicum","bell pepper","bell peppers"],
-    cauliflower:["cauliflower"],
-    aubergine:["aubergine","brinjal","eggplant"],
-    okra:["okra","lady's finger","ladies finger"],
-    fish:["fish"],
+    lemon:["lemon","lemons","lime","limes","elumichai"],
+    garlic:["garlic","poondu"],
+    ginger:["ginger","inji"],
+    capsicum:["capsicum","bell pepper","bell peppers","green pepper"],
+    cauliflower:["cauliflower","gobi"],
+    aubergine:["aubergine","brinjal","eggplant","baingan","kathirikai","kathirikkai"],
+    okra:["okra","lady's finger","ladies finger","vendakkai","bhindi"],
+    fish:["fish","meen"],
     paneer:["paneer"],
     oats:["oats","oatmeal"],
-    green_chilli:["green chilli","green chillies","green chili","green chilies","chilli","chillies","chili","chilies"],
-    coriander:["fresh coriander","coriander leaves","coriander"],
-    mint:["mint leaves","fresh mint","mint"],
-    curry_leaves:["curry leaves"],
-    cumin:["cumin seeds","cumin"],
-    mustard_seeds:["mustard seeds"],
-    coriander_powder:["coriander powder"],
-    turmeric:["turmeric powder","turmeric"],
+    green_chilli:["green chilli","green chillies","green chili","green chilies","pachai milagai","chilli","chillies","chili","chilies"],
+    red_chilli:["dry red chilli","dried red chilli","dry red chillies","dried red chillies","red chilli","red chillies","vara milagai","varamilagai"],
+    chilli_powder:["chilli powder","chili powder","red chilli powder","milagai thool","kashmiri chilli powder"],
+    coriander:["fresh coriander","coriander leaves","coriander","kothamalli","cilantro"],
+    mint:["mint leaves","fresh mint","mint","pudina"],
+    curry_leaves:["curry leaves","curry leaf","karuveppilai","kariveppilai"],
+    cumin:["cumin seeds","cumin","jeera","seeragam","jeeragam"],
+    mustard_seeds:["mustard seeds","mustard","kadugu"],
+    coriander_powder:["coriander powder","dhania powder","malli thool"],
+    turmeric:["turmeric powder","turmeric","manjal","haldi"],
     garam_masala:["garam masala"],
-    oil:["cooking oil","oil"],
-    salt:["salt"]
+    oil:["cooking oil","vegetable oil","sunflower oil","coconut oil","gingelly oil","sesame oil","nallennai","oil"],
+    salt:["salt","uppu"],
+    tamarind:["tamarind","puli"],
+    sambar_powder:["sambar powder","sambar podi"],
+    rasam_powder:["rasam powder","rasam podi"],
+    curd:["curd","yogurt","yoghurt","thayir","dahi"],
+    milk:["milk"],
+    black_pepper:["black pepper","pepper","milagu","peppercorns"],
+    rava:["rava","sooji","semolina","rawa"],
+    jaggery:["jaggery","vellam"],
+    drumstick:["drumstick","drumsticks","murungakkai"],
+    pumpkin:["pumpkin","poosanikai"],
+    raw_banana:["raw banana","raw bananas","green banana","plantain","vazhakkai"],
+    cabbage:["cabbage"],
+    beetroot:["beetroot","beet"],
+    asafoetida:["asafoetida","hing","perungayam"],
+    fenugreek:["fenugreek","methi","vendhayam"],
+    peanuts:["peanut","peanuts","groundnut","groundnuts","verkadalai"],
+    poha:["poha","aval","flattened rice"],
+    vermicelli:["vermicelli","semiya"],
+    gram_flour:["gram flour","besan","kadalai maavu"],
+    wheat_flour:["wheat flour","atta","chapati flour"]
   };
+
+  // If someone types a specific dal, the general "lentils / dal" also counts.
+  const implies = {
+    toor_dal:["lentils"],
+    moong_dal:["lentils"],
+    chana_dal:["lentils"]
+  };
+
+  // All words, longest first, so "coriander powder" is read before "coriander".
+  const phraseList = Object.entries(aliases)
+    .flatMap(([key, words]) => words.map(word => ({ key, word })))
+    .sort((a, b) => b.word.length - a.word.length);
 
   // A dish can be suggested when at least one main ingredient matches.
   const dishes = [
@@ -89,15 +128,24 @@
   let shown = new Set();
   let lastSuggestions = null;
 
-  function containsPhrase(text, phrase) {
-    const escaped = phrase.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-    return new RegExp("(^|[^a-z])" + escaped + "([^a-z]|$)", "i").test(text);
-  }
-
   function findIngredients(text) {
-    return Object.entries(aliases)
-      .filter(([, words]) => words.some(word => containsPhrase(text, word)))
-      .map(([key]) => key);
+    let remaining = " " + text.toLowerCase() + " ";
+    const found = new Set();
+
+    phraseList.forEach(({ key, word }) => {
+      const escaped = word.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+      const pattern = new RegExp("(^|[^a-z])" + escaped + "(?=[^a-z]|$)", "g");
+
+      // When a phrase matches, blank it out so shorter words inside it
+      // (like "coriander" in "coriander powder") are not counted again.
+      remaining = remaining.replace(pattern, (match, before) => {
+        found.add(key);
+        return before + " ";
+      });
+    });
+
+    found.forEach(key => (implies[key] || []).forEach(k => found.add(k)));
+    return Array.from(found);
   }
 
   function resultArea() {
@@ -196,189 +244,189 @@
     result.scrollIntoView({ behavior:"smooth", block:"nearest" });
   }
 
-  
-function renderSuggestions() {
-  const result = resultArea();
-  result.replaceChildren();
+  function renderSuggestions() {
+    const result = resultArea();
+    result.replaceChildren();
 
-  const heading = document.createElement("h2");
-  heading.textContent = "Let's cook with what you have! 🍲";
-  heading.style.cssText =
-    "margin:0 0 10px;font-size:22px;color:#176b43;";
-  result.appendChild(heading);
+    const heading = document.createElement("h2");
+    heading.textContent = "Let's cook with what you have! 🍲";
+    heading.style.cssText =
+      "margin:0 0 10px;font-size:22px;color:#176b43;";
+    result.appendChild(heading);
 
-  const summary = document.createElement("p");
-  summary.textContent =
-    "Your ingredients: " + available.map(label).join(", ");
-  result.appendChild(summary);
+    const summary = document.createElement("p");
+    summary.textContent =
+      "Your ingredients: " + available.map(label).join(", ");
+    result.appendChild(summary);
 
-  // Compare every dish with the ingredients entered.
-  const analysed = dishes.map(dish => {
-    const matched = dish.main.filter(key => available.includes(key));
-    const missing = dish.main.filter(key => !available.includes(key));
+    // Compare every dish with the ingredients entered.
+    const analysed = dishes.map(dish => {
+      const matched = dish.main.filter(key => available.includes(key));
+      const missing = dish.main.filter(key => !available.includes(key));
 
-    return {
-      ...dish,
-      matched,
-      missing,
-      ratio: matched.length / dish.main.length
-    };
-  });
-
-  // 1. Every main ingredient is available.
-  const ready = analysed.filter(dish =>
-    dish.matched.length > 0 && dish.missing.length === 0
-  );
-
-  // 2. At least one main ingredient matches and exactly
-  // one main ingredient is missing.
-  const nearlyReady = analysed.filter(dish =>
-    dish.matched.length > 0 &&
-    dish.missing.length === 1
-  );
-
-  // 3. Other relevant dishes, without duplicating the
-  // dishes already shown in the first two sections.
-  const readyNames = new Set(ready.map(dish => dish.name));
-  const nearlyNames = new Set(nearlyReady.map(dish => dish.name));
-
-  const suggestions = analysed
-    .filter(dish =>
-      dish.matched.length > 0 &&
-      !readyNames.has(dish.name) &&
-      !nearlyNames.has(dish.name)
-    )
-    .sort((a, b) =>
-      b.ratio - a.ratio ||
-      b.matched.length - a.matched.length
-    )
-    .slice(0, 4);
-
-  // Create a heading for each section.
-  function addSection(title, subtitle) {
-    const section = document.createElement("section");
-    section.style.marginTop = "24px";
-
-    const h = document.createElement("h3");
-    h.textContent = title;
-    h.style.cssText = "color:#176b43;margin-bottom:6px;";
-
-    const p = document.createElement("p");
-    p.textContent = subtitle;
-
-    section.append(h, p);
-    result.appendChild(section);
-    return section;
-  }
-
-  // Render one dish card.
-  function addDishCard(section, dish, type) {
-    const card = document.createElement("article");
-    card.style.cssText =
-      "padding:14px;margin:12px 0;background:white;" +
-      "border:1px solid #dce8da;border-radius:12px;";
-
-    const title = document.createElement("h4");
-    title.textContent = dish.name;
-    title.style.cssText =
-      "margin:0 0 8px;font-size:18px;color:#176b43;";
-
-    const description = document.createElement("p");
-    description.textContent = dish.description;
-
-    const have = document.createElement("p");
-    have.textContent =
-      "You have: " + dish.matched.map(label).join(", ");
-
-    card.append(title, description, have);
-
-    if (type === "ready") {
-      const status = document.createElement("p");
-      status.textContent =
-        "✅ You have all the main ingredients.";
-      card.appendChild(status);
-    } else if (type === "nearly") {
-      const missing = document.createElement("p");
-      missing.textContent =
-        "🛒 You need: " + dish.missing.map(label).join(", ");
-      card.appendChild(missing);
-    } else {
-      const missing = document.createElement("p");
-      missing.textContent = dish.missing.length
-        ? "You may also need: " + dish.missing.map(label).join(", ")
-        : "You have the main ingredients.";
-      card.appendChild(missing);
-    }
-
-    const time = document.createElement("p");
-    time.textContent = "Estimated time: " + dish.time;
-
-    const view = makeButton("View full recipe →", () => {
-      renderRecipe(dish);
+      return {
+        ...dish,
+        matched,
+        missing,
+        ratio: matched.length / dish.main.length
+      };
     });
 
-    card.append(time, view);
-    section.appendChild(card);
-  }
-
-  // SECTION 1: dishes ready to make.
-  const readySection = addSection(
-    "1. 🍲 Dishes you can make",
-    "These dishes have all their main ingredients in your list."
-  );
-
-  if (ready.length) {
-    ready.forEach(dish => addDishCard(readySection, dish, "ready"));
-  } else {
-    const p = document.createElement("p");
-    p.textContent =
-      "No complete matches yet. Check the missing ingredients below.";
-    readySection.appendChild(p);
-  }
-
-  // SECTION 2: dishes missing just one main ingredient.
-  const nearlySection = addSection(
-    "2. 🛒 Missing ingredients",
-    "You're just one main ingredient away from making these dishes."
-  );
-
-  if (nearlyReady.length) {
-    nearlyReady.forEach(dish =>
-      addDishCard(nearlySection, dish, "nearly")
+    // 1. Every main ingredient is available.
+    const ready = analysed.filter(dish =>
+      dish.matched.length > 0 && dish.missing.length === 0
     );
-  } else {
-    const p = document.createElement("p");
-    p.textContent =
-      "No dishes are just one main ingredient away at the moment.";
-    nearlySection.appendChild(p);
-  }
 
-  // SECTION 3: additional ideas based on available ingredients.
-  const suggestionsSection = addSection(
-    "3. 💡 My suggestions",
-    "Here are a few more ideas using some of your ingredients."
-  );
-
-  if (suggestions.length) {
-    suggestions.forEach(dish =>
-      addDishCard(suggestionsSection, dish, "suggestion")
+    // 2. At least one main ingredient matches and exactly
+    // one main ingredient is missing.
+    const nearlyReady = analysed.filter(dish =>
+      dish.matched.length > 0 &&
+      dish.missing.length === 1
     );
-  } else {
-    const p = document.createElement("p");
-    p.textContent =
-      "Add another ingredient to discover more dishes.";
-    suggestionsSection.appendChild(p);
+
+    // 3. Other relevant dishes, without duplicating the
+    // dishes already shown in the first two sections.
+    const readyNames = new Set(ready.map(dish => dish.name));
+    const nearlyNames = new Set(nearlyReady.map(dish => dish.name));
+
+    const suggestions = analysed
+      .filter(dish =>
+        dish.matched.length > 0 &&
+        !readyNames.has(dish.name) &&
+        !nearlyNames.has(dish.name)
+      )
+      .sort((a, b) =>
+        b.ratio - a.ratio ||
+        b.matched.length - a.matched.length
+      )
+      .slice(0, 4);
+
+    // Create a heading for each section.
+    function addSection(title, subtitle) {
+      const section = document.createElement("section");
+      section.style.marginTop = "24px";
+
+      const h = document.createElement("h3");
+      h.textContent = title;
+      h.style.cssText = "color:#176b43;margin-bottom:6px;";
+
+      const p = document.createElement("p");
+      p.textContent = subtitle;
+
+      section.append(h, p);
+      result.appendChild(section);
+      return section;
+    }
+
+    // Render one dish card.
+    function addDishCard(section, dish, type) {
+      const card = document.createElement("article");
+      card.style.cssText =
+        "padding:14px;margin:12px 0;background:white;" +
+        "border:1px solid #dce8da;border-radius:12px;";
+
+      const title = document.createElement("h4");
+      title.textContent = dish.name;
+      title.style.cssText =
+        "margin:0 0 8px;font-size:18px;color:#176b43;";
+
+      const description = document.createElement("p");
+      description.textContent = dish.description;
+
+      const have = document.createElement("p");
+      have.textContent =
+        "You have: " + dish.matched.map(label).join(", ");
+
+      card.append(title, description, have);
+
+      if (type === "ready") {
+        const status = document.createElement("p");
+        status.textContent =
+          "✅ You have all the main ingredients.";
+        card.appendChild(status);
+      } else if (type === "nearly") {
+        const missing = document.createElement("p");
+        missing.textContent =
+          "🛒 You need: " + dish.missing.map(label).join(", ");
+        card.appendChild(missing);
+      } else {
+        const missing = document.createElement("p");
+        missing.textContent = dish.missing.length
+          ? "You may also need: " + dish.missing.map(label).join(", ")
+          : "You have the main ingredients.";
+        card.appendChild(missing);
+      }
+
+      const time = document.createElement("p");
+      time.textContent = "Estimated time: " + dish.time;
+
+      const view = makeButton("View full recipe →", () => {
+        renderRecipe(dish);
+      });
+
+      card.append(time, view);
+      section.appendChild(card);
+    }
+
+    // SECTION 1: dishes ready to make.
+    const readySection = addSection(
+      "1. 🍲 Dishes you can make",
+      "These dishes have all their main ingredients in your list."
+    );
+
+    if (ready.length) {
+      ready.forEach(dish => addDishCard(readySection, dish, "ready"));
+    } else {
+      const p = document.createElement("p");
+      p.textContent =
+        "No complete matches yet. Check the missing ingredients below.";
+      readySection.appendChild(p);
+    }
+
+    // SECTION 2: dishes missing just one main ingredient.
+    const nearlySection = addSection(
+      "2. 🛒 Missing ingredients",
+      "You're just one main ingredient away from making these dishes."
+    );
+
+    if (nearlyReady.length) {
+      nearlyReady.forEach(dish =>
+        addDishCard(nearlySection, dish, "nearly")
+      );
+    } else {
+      const p = document.createElement("p");
+      p.textContent =
+        "No dishes are just one main ingredient away at the moment.";
+      nearlySection.appendChild(p);
+    }
+
+    // SECTION 3: additional ideas based on available ingredients.
+    const suggestionsSection = addSection(
+      "3. 💡 My suggestions",
+      "Here are a few more ideas using some of your ingredients."
+    );
+
+    if (suggestions.length) {
+      suggestions.forEach(dish =>
+        addDishCard(suggestionsSection, dish, "suggestion")
+      );
+    } else {
+      const p = document.createElement("p");
+      p.textContent =
+        "Add another ingredient to discover more dishes.";
+      suggestionsSection.appendChild(p);
+    }
+
+    const reset = makeButton("Start a new search", resetSearch);
+    reset.style.background = "#52685a";
+    result.appendChild(reset);
+
+    result.scrollIntoView({
+      behavior: "smooth",
+      block: "nearest"
+    });
   }
 
-  const reset = makeButton("Start a new search", resetSearch);
-  reset.style.background = "#52685a";
-  result.appendChild(reset);
-
-  result.scrollIntoView({
-    behavior: "smooth",
-    block: "nearest"
-  });
-}
   function resetSearch() {
     available = [];
     shown = new Set();
