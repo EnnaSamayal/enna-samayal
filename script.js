@@ -1,4 +1,4 @@
-/* Enna Samayal — script.js (Version 4: show more buttons + removable ingredient chips) */
+/* Enna Samayal — script.js (Version 5: tap-to-pick ingredients + time filter) */
 (() => {
   "use strict";
 
@@ -146,6 +146,27 @@
   let available = [];
   let shown = new Set();
   let lastSuggestions = null;
+  let lastCounts = null;
+  let maxMinutes = null;
+  let syncPicks = () => {};
+
+  const minutesOf = dish => parseInt(dish.time, 10) || 0;
+
+  // Clears the results without moving the cursor into the text box.
+  function clearResults() {
+    available = [];
+    lastCounts = null;
+
+    const result = resultArea();
+    result.replaceChildren();
+
+    const message = document.createElement("p");
+    message.textContent =
+      "Pick or type the ingredients you have and I'll suggest what to cook.";
+    result.appendChild(message);
+
+    syncPicks();
+  }
 
   function findIngredients(text) {
     let remaining = " " + text.toLowerCase() + " ";
@@ -263,7 +284,7 @@
     result.scrollIntoView({ behavior:"smooth", block:"nearest" });
   }
 
-  function renderSuggestions() {
+  function renderSuggestions(shouldScroll = true) {
     const result = resultArea();
     result.replaceChildren();
 
@@ -294,9 +315,9 @@
         const dropped = [key, ...(implies[key] || [])];
         available = available.filter(k => !dropped.includes(k));
         if (available.length) {
-          renderSuggestions();
+          renderSuggestions(false);
         } else {
-          resetSearch();
+          clearResults();
         }
       });
       chips.appendChild(chip);
@@ -304,8 +325,17 @@
 
     result.appendChild(chips);
 
+    if (maxMinutes !== null) {
+      const timeNote = document.createElement("p");
+      timeNote.textContent =
+        "⏱ Showing dishes ready in " + maxMinutes + " minutes or less.";
+      result.appendChild(timeNote);
+    }
+
     // Compare every dish with the ingredients entered.
-    const analysed = dishes.map(dish => {
+    const analysed = dishes
+      .filter(dish => maxMinutes === null || minutesOf(dish) <= maxMinutes)
+      .map(dish => {
       const matched = dish.main.filter(key => available.includes(key));
       const missing = dish.main.filter(key => !available.includes(key));
 
@@ -486,10 +516,15 @@
     reset.style.background = "#52685a";
     result.appendChild(reset);
 
-    result.scrollIntoView({
-      behavior: "smooth",
-      block: "nearest"
-    });
+    lastCounts = { ready: ready.length, nearly: nearlyReady.length };
+    syncPicks();
+
+    if (shouldScroll) {
+      result.scrollIntoView({
+        behavior: "smooth",
+        block: "nearest"
+      });
+    }
   }
 
   function resetSearch() {
@@ -504,6 +539,9 @@
     message.textContent =
       "Let's start fresh! What ingredients do you have at home?";
     result.appendChild(message);
+
+    lastCounts = null;
+    syncPicks();
 
     input.value = "";
     input.placeholder = "Tell me what ingredients you have...";
@@ -561,5 +599,144 @@
     input.focus();
   });
 
-  console.log("Enna Samayal v4 loaded successfully.");
+  // Tap-to-pick panel: ingredient buttons and a "time I have" filter.
+  const pickGroups = [
+    ["🥕 Vegetables", ["tomato","onion","potato","carrot","beans","peas","cabbage","cauliflower","aubergine","okra","beetroot","spinach","capsicum","raw_banana"]],
+    ["🍚 Rice, dal and tiffin", ["rice","lentils","chickpeas","dosa_batter","rava","vermicelli","bread","oats"]],
+    ["🥚 Protein, dairy and coconut", ["egg","chicken","fish","paneer","curd","milk","coconut"]],
+    ["🌶️ Masalas and flavourings", ["green_chilli","red_chilli","garlic","ginger","curry_leaves","mustard_seeds","cumin","black_pepper","tamarind","sambar_powder","rasam_powder","lemon","coriander","mint","peanuts","cashews","ghee"]]
+  ];
+
+  function buildPicks() {
+    const panel = document.createElement("section");
+    panel.className = "quick-picks";
+    panel.style.cssText =
+      "width:100%;margin-top:16px;padding:16px;background:white;" +
+      "border:1px solid #dce8da;border-radius:14px;text-align:left;" +
+      "color:#234b35;box-sizing:border-box;";
+
+    const title = document.createElement("h3");
+    title.textContent = "👋 What's in your kitchen today?";
+    title.style.cssText = "margin:0 0 4px;color:#176b43;";
+
+    const intro = document.createElement("p");
+    intro.textContent =
+      "Tap what you have (or type it above) and I'll suggest what to cook.";
+    intro.style.margin = "0 0 12px";
+
+    panel.append(title, intro);
+
+    const styleToggle = (el, on) => {
+      el.setAttribute("aria-pressed", on ? "true" : "false");
+      el.style.cssText =
+        "padding:8px 14px;border-radius:999px;font-weight:600;" +
+        "cursor:pointer;border:1px solid #176b43;" +
+        (on ? "background:#176b43;color:white;"
+            : "background:white;color:#176b43;");
+    };
+
+    const pills = new Map();
+
+    pickGroups.forEach(([name, keys], index) => {
+      const details = document.createElement("details");
+      details.open = index === 0;
+      details.style.marginBottom = "8px";
+
+      const summary = document.createElement("summary");
+      summary.textContent = name;
+      summary.style.cssText = "cursor:pointer;font-weight:600;padding:6px 0;";
+      details.appendChild(summary);
+
+      const wrap = document.createElement("div");
+      wrap.style.cssText =
+        "display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 4px;";
+
+      keys.forEach(key => {
+        const pill = document.createElement("button");
+        pill.type = "button";
+        pill.textContent = label(key);
+        pill.addEventListener("click", () => {
+          if (available.includes(key)) {
+            const dropped = [key, ...(implies[key] || [])];
+            available = available.filter(k => !dropped.includes(k));
+          } else {
+            available.push(key);
+          }
+
+          if (available.length) {
+            renderSuggestions(false);
+          } else {
+            clearResults();
+          }
+        });
+        pills.set(key, pill);
+        wrap.appendChild(pill);
+      });
+
+      details.appendChild(wrap);
+      panel.appendChild(details);
+    });
+
+    const timeRow = document.createElement("div");
+    timeRow.style.cssText =
+      "display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px;";
+
+    const timeLabel = document.createElement("span");
+    timeLabel.textContent = "⏱ Time I have:";
+    timeLabel.style.fontWeight = "600";
+    timeRow.appendChild(timeLabel);
+
+    const timeButtons = [];
+
+    [["Any time", null], ["15 min or less", 15], ["30 min or less", 30]]
+      .forEach(([text, value]) => {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.textContent = text;
+        button.addEventListener("click", () => {
+          maxMinutes = value;
+          if (available.length) {
+            renderSuggestions(false);
+          } else {
+            syncPicks();
+          }
+        });
+        timeButtons.push([button, value]);
+        timeRow.appendChild(button);
+      });
+
+    panel.appendChild(timeRow);
+
+    const status = document.createElement("p");
+    status.style.cssText = "margin:12px 0 0;font-weight:600;";
+
+    const seeButton = makeButton("See my dishes ↓", () => {
+      resultArea().scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+    seeButton.style.display = "none";
+
+    panel.append(status, seeButton);
+
+    syncPicks = () => {
+      pills.forEach((el, key) => styleToggle(el, available.includes(key)));
+      timeButtons.forEach(([el, value]) => styleToggle(el, maxMinutes === value));
+
+      if (available.length && lastCounts) {
+        status.textContent =
+          "✅ " + lastCounts.ready + " ready to cook · 🛒 " +
+          lastCounts.nearly + " need one more ingredient";
+        seeButton.style.display = "inline-block";
+      } else {
+        status.textContent = "";
+        seeButton.style.display = "none";
+      }
+    };
+
+    syncPicks();
+    form.insertAdjacentElement("afterend", panel);
+  }
+
+  buildPicks();
+
+  console.log("Enna Samayal v5 loaded successfully.");
 })();
