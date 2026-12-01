@@ -1,4 +1,4 @@
-/* Enna Samayal — script.js (Version 3: authentic South Indian dishes) */
+/* Enna Samayal — script.js (Version 4: show more buttons + removable ingredient chips) */
 (() => {
   "use strict";
 
@@ -274,9 +274,35 @@
     result.appendChild(heading);
 
     const summary = document.createElement("p");
-    summary.textContent =
-      "Your ingredients: " + available.map(label).join(", ");
+    summary.textContent = "Your ingredients (tap one to remove it):";
+    summary.style.marginBottom = "4px";
     result.appendChild(summary);
+
+    const chips = document.createElement("div");
+    chips.style.cssText =
+      "display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px;";
+
+    available.forEach(key => {
+      const chip = document.createElement("button");
+      chip.type = "button";
+      chip.textContent = label(key) + " ✕";
+      chip.setAttribute("aria-label", "Remove " + label(key));
+      chip.style.cssText =
+        "padding:6px 12px;border:1px solid #176b43;border-radius:999px;" +
+        "background:white;color:#176b43;font-weight:600;cursor:pointer;";
+      chip.addEventListener("click", () => {
+        const dropped = [key, ...(implies[key] || [])];
+        available = available.filter(k => !dropped.includes(k));
+        if (available.length) {
+          renderSuggestions();
+        } else {
+          resetSearch();
+        }
+      });
+      chips.appendChild(chip);
+    });
+
+    result.appendChild(chips);
 
     // Compare every dish with the ingredients entered.
     const analysed = dishes.map(dish => {
@@ -391,6 +417,24 @@
       section.appendChild(card);
     }
 
+    // Show the first few dishes, with a button to reveal the rest.
+    function addDishList(section, list, type) {
+      const limit = 5;
+      list.slice(0, limit).forEach(dish => addDishCard(section, dish, type));
+
+      if (list.length > limit) {
+        const more = makeButton(
+          "Show " + (list.length - limit) + " more " + (list.length - limit === 1 ? "dish" : "dishes"),
+          () => {
+            list.slice(limit).forEach(dish => addDishCard(section, dish, type));
+            more.remove();
+          }
+        );
+        more.style.background = "#52685a";
+        section.appendChild(more);
+      }
+    }
+
     // SECTION 1: dishes ready to make.
     const readySection = addSection(
       "1. 🍲 Dishes you can make",
@@ -398,7 +442,7 @@
     );
 
     if (ready.length) {
-      ready.forEach(dish => addDishCard(readySection, dish, "ready"));
+      addDishList(readySection, ready, "ready");
     } else {
       const p = document.createElement("p");
       p.textContent =
@@ -413,9 +457,7 @@
     );
 
     if (nearlyReady.length) {
-      nearlyReady.forEach(dish =>
-        addDishCard(nearlySection, dish, "nearly")
-      );
+      addDishList(nearlySection, nearlyReady, "nearly");
     } else {
       const p = document.createElement("p");
       p.textContent =
@@ -506,12 +548,18 @@
       }
     });
 
-    renderSuggestions();
+    try {
+      renderSuggestions();
+    } catch (error) {
+      console.error("Enna Samayal error:", error);
+      resultArea().textContent =
+        "Sorry, something went wrong (" + error.message + "). Please press Start again or refresh the page.";
+    }
 
     input.value = "";
     input.placeholder = "Tell me any other ingredients you have...";
     input.focus();
   });
 
-  console.log("Enna Samayal JavaScript loaded successfully.");
+  console.log("Enna Samayal v4 loaded successfully.");
 })();
