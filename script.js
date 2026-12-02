@@ -295,6 +295,20 @@
     pageLink.appendChild(anchor);
     result.appendChild(pageLink);
 
+    const shareP = document.createElement("p");
+    const share = document.createElement("a");
+    const shareUrl = "https://ennasamayal.com/recipes/" + slugOf(dish) + ".html";
+    share.href = "https://wa.me/?text=" + encodeURIComponent(
+      dish.name + " - ready in " + dish.time + ". Full recipe: " + shareUrl);
+    share.target = "_blank";
+    share.rel = "noopener";
+    share.textContent = "💬 Share on WhatsApp";
+    share.style.cssText =
+      "display:inline-block;padding:9px 16px;border-radius:999px;background:#25d366;" +
+      "color:#fff;font-weight:700;font-size:14px;text-decoration:none;";
+    shareP.appendChild(share);
+    result.appendChild(shareP);
+
     const ingredientsHeading = document.createElement("h3");
     ingredientsHeading.textContent = "Ingredients";
     result.appendChild(ingredientsHeading);
