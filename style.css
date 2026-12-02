@@ -733,5 +733,87 @@ body {
 .menu-card a { color: var(--green); font-weight: 600; }
 .fine-print { color: var(--muted); font-size: 13px; line-height: 1.6; }
 
+/* ---------- Header extras, action buttons ---------- */
+.header-right { display: flex; align-items: center; gap: 16px; }
+.nav-saved {
+  padding: 7px 13px; border: 1px solid #d3dfc9; border-radius: 999px; background: var(--green-soft);
+  color: var(--green); font-size: 13px; font-weight: 700; text-decoration: none; white-space: nowrap;
+}
+.nav-saved:hover { background: #dbe8d2; }
+@media (max-width: 520px) { .header-right .header-tagline { display: none; } }
+
+.action-row { display: flex; flex-wrap: wrap; gap: 10px; margin: 16px 0 0; }
+.save-button, .cook-button {
+  padding: 10px 18px; border: 1px solid var(--green); border-radius: 999px; background: #fff;
+  color: var(--green); font: inherit; font-size: 14px; font-weight: 700; cursor: pointer;
+}
+.save-button[aria-pressed="true"] { background: var(--green); color: #fff; }
+.cook-button { background: var(--turmeric); border-color: var(--turmeric); color: #3d2a05; }
+.save-button:focus-visible, .cook-button:focus-visible, .chip:focus-visible { outline: 3px solid #a9c5a8; outline-offset: 2px; }
+
+/* ---------- Chips and the ingredient finder ---------- */
+.chip {
+  padding: 8px 14px; border: 1px solid var(--green); border-radius: 999px; background: #fff;
+  color: var(--green); font: inherit; font-size: 13px; font-weight: 650; cursor: pointer;
+}
+.chip[aria-pressed="true"] { background: var(--green); color: #fff; }
+.chip-accent { background: #fff8e6; border-color: var(--turmeric); color: #7a4f05; }
+.finder-panel {
+  margin: 18px 0 8px; padding: 20px; border-radius: 18px; background: var(--green-soft);
+  border: 1px solid #d3dfc9;
+}
+.finder-panel h2 { margin-top: 0; }
+.finder-intro { margin: 0 0 6px; color: var(--muted); line-height: 1.6; }
+.finder-chips, .finder-filters { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; align-items: center; }
+.finder-section h3 { margin: 18px 0 10px; color: var(--green-dark); font-size: 17px; }
+.finder-empty { color: var(--muted); }
+.mini-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 14px; }
+.mini-card {
+  display: block; border: 1px solid var(--border); border-radius: 14px; background: #fff;
+  color: var(--text); text-decoration: none; overflow: hidden;
+}
+.mini-card img { display: block; width: 100%; height: auto; aspect-ratio: 4/3; object-fit: cover; background: #efe3c3; }
+.mini-card strong { display: block; padding: 8px 10px 2px; color: var(--green-dark); font-size: 14px; }
+.mini-card span { display: block; padding: 0 10px 10px; color: var(--muted); font-size: 12px; }
+.surprise-box { margin: 10px 0; padding: 14px; border-radius: 14px; background: #fff8e6; border: 1px solid #f0dca0; max-width: 260px; }
+.surprise-box p { margin: 0 0 8px; font-weight: 700; }
+
+/* ---------- Saved page ---------- */
+.saved-card { display: flex; flex-direction: column; gap: 8px; }
+.saved-card .chip { align-self: flex-start; }
+.saved-empty { padding: 10px 0; line-height: 1.7; }
+.shop-dish { margin: 14px 0; padding: 14px 16px; border: 1px solid var(--border); border-radius: 14px; background: #fff; }
+.shop-dish h3 { margin: 0 0 8px; color: var(--green-dark); font-size: 16px; }
+.shop-line { display: flex; gap: 10px; align-items: flex-start; margin: 6px 0; cursor: pointer; line-height: 1.5; }
+.shop-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 18px 0 8px; }
+.shop-actions .button-link { border: 0; cursor: pointer; font: inherit; font-size: 14px; font-weight: 700; }
+.shop-status { color: var(--green); font-weight: 600; }
+
+/* ---------- Cook mode ---------- */
+.cook-overlay {
+  position: fixed; inset: 0; z-index: 1000; display: flex; flex-direction: column;
+  padding: 18px clamp(16px, 5vw, 56px) 22px; background: var(--cream); overflow: auto;
+}
+.cook-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 14px; }
+.cook-title { color: var(--green-dark); font-family: Georgia, serif; font-size: 20px; }
+.cook-close { padding: 9px 14px; border: 1px solid var(--green); border-radius: 999px; background: #fff; color: var(--green); font: inherit; font-weight: 700; cursor: pointer; }
+.cook-progress { height: 8px; border-radius: 999px; background: #e2e7da; overflow: hidden; }
+.cook-progress span { display: block; height: 100%; background: var(--turmeric); transition: width .25s ease; }
+.cook-count { margin: 22px 0 8px; color: var(--muted); font-weight: 700; letter-spacing: 1px; text-transform: uppercase; font-size: 13px; }
+.cook-step { flex: 1; margin: 0; color: var(--green-dark); font-size: clamp(22px, 4.6vw, 34px); line-height: 1.5; }
+.cook-timer { min-height: 56px; display: flex; align-items: center; gap: 14px; flex-wrap: wrap; margin: 14px 0; }
+.cook-readout { font-size: 30px; font-weight: 800; color: var(--green-dark); font-variant-numeric: tabular-nums; }
+.cook-nav { display: flex; gap: 12px; }
+.cook-btn { min-height: 54px; padding: 12px 20px; border: 1px solid var(--green); border-radius: 14px; background: #fff; color: var(--green); font: inherit; font-size: 17px; font-weight: 700; cursor: pointer; }
+.cook-nav .cook-btn { flex: 1; }
+.cook-btn-main { background: var(--green); color: #fff; }
+.cook-btn:disabled { opacity: .4; cursor: default; }
+.cook-btn:focus-visible, .cook-close:focus-visible { outline: 3px solid #a9c5a8; outline-offset: 2px; }
+
+.ing-link-list { display: flex; flex-wrap: wrap; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.ing-link-list a { display: inline-block; padding: 9px 16px; border: 1px solid #d3dfc9; border-radius: 999px; background: #fff; color: var(--green); font-size: 13px; font-weight: 650; text-decoration: none; }
+.ing-link-list small { color: var(--muted); font-weight: 500; }
+.quick-list { margin: 0 0 6px; padding-left: 20px; line-height: 1.8; }
+
 .method-list-plain { margin: 0; padding-left: 20px; line-height: 1.75; }
 .method-list-plain li { margin-bottom: 8px; }

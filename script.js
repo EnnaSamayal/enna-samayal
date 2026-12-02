@@ -442,7 +442,7 @@
     result.replaceChildren();
 
     result.appendChild(makeButton("← Back to suggestions", () => {
-      renderSuggestions();
+      if (available.length) renderSuggestions(); else clearResults();
     }));
 
     const heading = document.createElement("h2");
@@ -487,6 +487,33 @@
       "color:#fff;font-weight:700;font-size:14px;text-decoration:none;";
     shareP.appendChild(share);
     result.appendChild(shareP);
+
+    if (window.Enna) {
+      const row = document.createElement("p");
+      row.style.cssText = "display:flex;flex-wrap:wrap;gap:10px;margin:6px 0 10px;";
+      const saveButton = document.createElement("button");
+      saveButton.type = "button";
+      const paintSave = () => {
+        const on = window.Enna.isSaved(slugOf(dish));
+        saveButton.textContent = on ? "♥ Saved" : "♡ Save recipe";
+        saveButton.setAttribute("aria-pressed", on ? "true" : "false");
+        saveButton.style.cssText = chipStyle(on);
+      };
+      paintSave();
+      saveButton.addEventListener("click", () => {
+        window.Enna.toggleSaved(slugOf(dish));
+        paintSave();
+      });
+      const cookButton = document.createElement("button");
+      cookButton.type = "button";
+      cookButton.textContent = "👩‍🍳 Cook mode";
+      cookButton.style.cssText =
+        "padding:8px 14px;border-radius:999px;font-weight:700;cursor:pointer;" +
+        "border:1px solid #e8a317;background:#e8a317;color:#3d2a05;";
+      cookButton.addEventListener("click", () => window.Enna.openCook(dish.name, dish.steps));
+      row.append(saveButton, cookButton);
+      result.appendChild(row);
+    }
 
     let renderIngredients = () => {};
     const picker = document.createElement("div");
@@ -1035,6 +1062,25 @@
       }
     });
     timeRow.appendChild(partyButton);
+
+    const surpriseButton = document.createElement("button");
+    surpriseButton.type = "button";
+    surpriseButton.textContent = "🎲 Surprise me";
+    surpriseButton.style.cssText =
+      "padding:8px 14px;border-radius:999px;font-weight:700;cursor:pointer;" +
+      "border:1px solid #e8a317;background:#fff8e6;color:#7a4f05;margin-left:6px;";
+    surpriseButton.addEventListener("click", () => {
+      let pool = dishes
+        .filter(dish => maxMinutes === null || minutesOf(dish) <= maxMinutes)
+        .filter(dish => !partyOnly || dish.party);
+      if (available.length) {
+        const ready = pool.filter(dish => dish.main.every(key => available.includes(key)));
+        const some = pool.filter(dish => dish.main.some(key => available.includes(key)));
+        pool = ready.length ? ready : (some.length ? some : pool);
+      }
+      if (pool.length) renderRecipe(pool[Math.floor(Math.random() * pool.length)]);
+    });
+    timeRow.appendChild(surpriseButton);
 
     panel.appendChild(timeRow);
 
