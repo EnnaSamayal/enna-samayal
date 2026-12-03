@@ -815,5 +815,18 @@ body {
 .ing-link-list small { color: var(--muted); font-weight: 500; }
 .quick-list { margin: 0 0 6px; padding-left: 20px; line-height: 1.8; }
 
+.cook-prep { margin: 12px 0 8px; }
+.cook-prep[hidden], .cook-step[hidden], .cook-nav .cook-btn[hidden] { display: none; }
+.cook-group { margin: 0 0 16px; padding: 14px 16px; border: 1px solid #dfe3d4; border-radius: 14px; background: #fff; }
+.cook-group h3 { margin: 0 0 6px; color: var(--green-dark); font-size: 18px; }
+.cook-note { margin: 4px 0 8px; color: var(--muted); font-size: 15px; }
+.cook-checks { list-style: none; margin: 0; padding: 0; }
+.cook-checks li { padding: 6px 0; font-size: 17px; line-height: 1.4; }
+.cook-checks label { cursor: pointer; }
+.cook-checks input { width: 20px; height: 20px; margin-right: 6px; vertical-align: -3px; accent-color: var(--green); }
+.cook-checks input:checked + * , .cook-checks label:has(input:checked) { color: var(--muted); text-decoration: line-through; }
+.cook-step.is-intro { flex: none; font-size: 18px; color: var(--muted); margin-bottom: 8px; }
+.cook-prep { flex: 1; }
+
 .method-list-plain { margin: 0; padding-left: 20px; line-height: 1.75; }
 .method-list-plain li { margin-bottom: 8px; }

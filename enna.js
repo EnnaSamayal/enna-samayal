@@ -178,18 +178,41 @@
     return at === -1;
   }
 
-  // ---------- Cook mode ----------
-  function openCook(name, steps) {
+  // ---------- Guided cook-along ----------
+  const COOK_KEY = "enna_cook_v1";
+  const PREP_WORDS = /\b(chopped|sliced|diced|cubed|grated|slit|crushed|peeled|boiled|rinsed|soaked|washed|cut|minced|mashed|crumbed|crushed|ground|halved|torn|sieved|drained|squeezed|deseeded)\b/i;
+  function readProgress() {
+    try { return JSON.parse(localStorage.getItem(COOK_KEY) || "{}") || {}; } catch (e) { return {}; }
+  }
+  function writeProgress(all) {
+    try { localStorage.setItem(COOK_KEY, JSON.stringify(all)); } catch (e) {}
+  }
+  function splitIngredients(lines) {
+    const prep = [], skip = [], rest = [];
+    (lines || []).forEach(line => {
+      const text = String(line).trim();
+      if (!text) return;
+      if (/\(optional\)/i.test(text)) skip.push(text.replace(/\s*\(optional\)/i, ""));
+      else if (PREP_WORDS.test(text)) prep.push(text);
+      else rest.push(text);
+    });
+    return { prep: prep, skip: skip, rest: rest };
+  }
+
+  function openCook(name, steps, ingredients, slug) {
     if (!steps || !steps.length) return;
     const opener = document.activeElement;
-    let index = 0;
+    const key = slug || location.pathname;
+    const parts = splitIngredients(ingredients);
+    const hasPrep = parts.prep.length || parts.skip.length || parts.rest.length;
+    let index = hasPrep ? -1 : 0;     // -1 = "before you start" screen
     let timerId = null;
     let wake = null;
 
     const overlay = el("div", "cook-overlay");
     overlay.setAttribute("role", "dialog");
     overlay.setAttribute("aria-modal", "true");
-    overlay.setAttribute("aria-label", "Cooking mode: " + name);
+    overlay.setAttribute("aria-label", "Cook along: " + name);
 
     const top = el("div", "cook-top");
     const title = el("strong", "cook-title", name);
@@ -203,14 +226,23 @@
 
     const count = el("p", "cook-count");
     const text = el("p", "cook-step");
+    const prepBox = el("div", "cook-prep");
     const timerBox = el("div", "cook-timer");
     const nav = el("div", "cook-nav");
     const back = el("button", "cook-btn", "← Back");
     back.type = "button";
-    const next = el("button", "cook-btn cook-btn-main", "Next →");
+    const next = el("button", "cook-btn cook-btn-main", "Done, next step →");
     next.type = "button";
     nav.append(back, next);
-    overlay.append(top, progress, count, text, timerBox, nav);
+    overlay.append(top, progress, count, text, prepBox, timerBox, nav);
+
+    function save() {
+      const all = readProgress();
+      if (index < 0) return;
+      if (index < steps.length) all[key] = { i: index, t: Date.now() };
+      else delete all[key];
+      writeProgress(all);
+    }
 
     function stopTimer() {
       if (timerId) { clearInterval(timerId); timerId = null; }
@@ -240,20 +272,69 @@
       timerBox.append(start, readout);
     }
 
+    function checklist(heading, items, note) {
+      if (!items.length) return;
+      const box = el("div", "cook-group");
+      box.appendChild(el("h3", "", heading));
+      if (note) box.appendChild(el("p", "cook-note", note));
+      const ul = el("ul", "cook-checks");
+      items.forEach(item => {
+        const li = el("li");
+        const label = el("label");
+        const cb = document.createElement("input");
+        cb.type = "checkbox";
+        label.append(cb, document.createTextNode(" " + item));
+        li.appendChild(label);
+        ul.appendChild(li);
+      });
+      box.appendChild(ul);
+      prepBox.appendChild(box);
+    }
+
     function render() {
       stopTimer();
       timerBox.replaceChildren();
-      bar.style.width = Math.min(100, Math.round(index / steps.length * 100)) + "%";
-      back.disabled = index === 0;
+      prepBox.replaceChildren();
+      prepBox.hidden = true;
+      text.hidden = false;
+      text.classList.toggle("is-intro", index < 0);
+      back.hidden = false;
+      bar.style.width = Math.max(0, Math.min(100, Math.round(index / steps.length * 100))) + "%";
+      back.disabled = index <= 0 && !hasPrep;
+      save();
+      if (index < 0) {
+        count.textContent = "Before you start";
+        text.textContent = "Get these ready first. It makes cooking much calmer.";
+        prepBox.hidden = false;
+        checklist("🔪 Cut and prepare", parts.prep);
+        checklist("🥣 Measure out", parts.rest);
+        checklist("✋ You can skip these", parts.skip, "The dish still works without them. Skip any you do not have.");
+        const all = readProgress()[key];
+        if (all && all.i > 0 && all.i < steps.length && Date.now() - all.t < 12 * 3600 * 1000) {
+          const resume = el("button", "cook-btn", "↩ Continue from step " + (all.i + 1));
+          resume.type = "button";
+          resume.addEventListener("click", () => { index = all.i; render(); });
+          prepBox.prepend(resume);
+        }
+        back.hidden = true;
+        next.textContent = "I'm ready, start step 1 →";
+        return;
+      }
       if (index >= steps.length) {
         count.textContent = "All done";
         text.textContent = "🎉 Enjoy your " + name + "!";
+        prepBox.hidden = false;
+        const links = el("p", "cook-note");
+        const again = el("a", "button-link", "Cook something else →");
+        again.href = /\/(recipes|ingredients)\//.test(location.pathname) ? "../index.html" : "index.html";
+        links.appendChild(again);
+        prepBox.append(el("p", "cook-note", "Saved a favourite? Tap ♡ Save recipe on the page and it will be in your shopping list and saved list."), links);
         next.textContent = "Close";
         return;
       }
       count.textContent = "Step " + (index + 1) + " of " + steps.length;
       text.textContent = steps[index];
-      next.textContent = index === steps.length - 1 ? "Finish ✓" : "Next →";
+      next.textContent = index === steps.length - 1 ? "Done, finish ✓" : "Done, next step →";
       const m = /(\d+)(?:\s*[–-]\s*(\d+))?\s*minutes?/.exec(steps[index]);
       if (m) addTimer(Number(m[2] || m[1]));
     }
@@ -261,7 +342,10 @@
     function onKey(event) {
       if (event.key === "Escape") closeCook();
       else if (event.key === "ArrowRight") goNext();
-      else if (event.key === "ArrowLeft" && index > 0) { index -= 1; render(); }
+      else if (event.key === "ArrowLeft") goBack();
+    }
+    function goBack() {
+      if (index > (hasPrep ? -1 : 0)) { index -= 1; render(); }
     }
     function goNext() {
       if (index >= steps.length) closeCook(); else { index += 1; render(); }
@@ -277,7 +361,7 @@
 
     close.addEventListener("click", closeCook);
     next.addEventListener("click", goNext);
-    back.addEventListener("click", () => { if (index > 0) { index -= 1; render(); } });
+    back.addEventListener("click", goBack);
     document.addEventListener("keydown", onKey);
 
     document.body.appendChild(overlay);
@@ -562,8 +646,10 @@
       button.addEventListener("click", () => {
         const steps = Array.prototype.map.call(
           document.querySelectorAll(".method-list li"), li => li.textContent);
+        const ings = Array.prototype.map.call(
+          document.querySelectorAll(".ingredients-list li"), li => li.textContent);
         const heading = document.querySelector("h1");
-        openCook(heading ? heading.textContent : "Recipe", steps);
+        openCook(heading ? heading.textContent : "Recipe", steps, ings);
       });
     });
 
