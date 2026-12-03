@@ -655,6 +655,12 @@
 
     initFinder();
     initSavedPage();
+    try {
+      if (/[?&]cook=1/.test(location.search)) {
+        const auto = document.querySelector("[data-cook]");
+        if (auto) auto.click();
+      }
+    } catch (e) {}
   }
 
   window.Enna = { isSaved: isSaved, toggleSaved: toggleSaved, openCook: openCook };
