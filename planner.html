@@ -1,0 +1,824 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f8f5eb">
+  <title>Weekly Meal Planner: Indian Meal Plan for the Week (Free) | Enna Samayal</title>
+  <meta name="description" content="Free weekly Indian meal planner. Choose rice or tiffin days, veg or non-veg, the vegetables you have and what you want to avoid, and get a Monday to Sunday plan with recipes and a shopping list.">
+  <link rel="canonical" href="https://ennasamayal.com/planner.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Free weekly Indian meal planner | Enna Samayal">
+  <meta property="og:description" content="A Monday to Sunday plan built around your kitchen, with recipes, quantities and a shopping list you can send on WhatsApp.">
+  <meta property="og:url" content="https://ennasamayal.com/planner.html">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8D%9B%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/style.css">
+  <style>
+.pl-wrap{max-width:760px;margin:0 auto;padding:22px 16px 60px}
+.pl-hero h1{font-family:Georgia,serif;color:var(--green-dark);font-size:clamp(26px,6vw,38px);margin:6px 0 6px}
+.pl-hero p{color:var(--muted);margin:0 0 18px;line-height:1.5}
+.pl-card{background:#fff;border:1px solid var(--border);border-radius:18px;padding:20px 18px;margin:0 0 16px}
+.pl-card h2{margin:0 0 6px;color:var(--green-dark);font-family:Georgia,serif;font-size:24px}
+.pl-h3{margin:14px 0 6px;font-size:15px;color:var(--muted);text-transform:uppercase;letter-spacing:.8px}
+.pl-sub{color:var(--muted);margin:4px 0 12px;line-height:1.5}
+.pl-fine{color:var(--muted);font-size:13px;margin:10px 0 0}
+.pl-progress{display:flex;gap:6px;margin-bottom:14px}
+.pl-dot{flex:1;height:6px;border-radius:99px;background:#e2e7da}.pl-dot.on{background:var(--turmeric)}
+.pl-choices{display:grid;gap:10px;margin:10px 0}
+.pl-choice{display:flex;align-items:center;gap:14px;text-align:left;padding:14px 16px;border:2px solid var(--border);border-radius:16px;background:var(--white);font:inherit;cursor:pointer;color:var(--text)}
+.pl-choice.on{border-color:var(--green);background:var(--green-soft)}
+.pl-choice-icon{font-size:30px}.pl-choice-text{display:flex;flex-direction:column}.pl-choice-text strong{font-size:18px;color:var(--green-dark)}.pl-choice-text small{color:var(--muted);font-size:14px}
+.pl-row{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:12px 0;font-weight:600;color:var(--green-dark)}
+.pl-stepper{display:flex;align-items:center;gap:14px}.pl-step-btn{width:44px;height:44px;border-radius:50%;border:1px solid var(--green);background:#fff;color:var(--green);font-size:22px;cursor:pointer}
+.pl-step-val{min-width:28px;text-align:center;font-size:22px}
+.pl-chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.pl-chip{padding:9px 14px;border-radius:99px;border:1px solid var(--border);background:var(--white);font:inherit;cursor:pointer;color:var(--text)}
+.pl-chip.on{background:var(--green);border-color:var(--green);color:#fff}
+.pl-nav{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
+.pl-btn{min-height:46px;padding:10px 18px;border-radius:14px;border:1px solid var(--green);background:#fff;color:var(--green);font:inherit;font-weight:700;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+.pl-btn.main{background:var(--green);color:#fff;flex:1}
+.pl-input{width:100%;box-sizing:border-box;min-height:48px;padding:10px 14px;border:1px solid var(--border);border-radius:12px;font:inherit;background:var(--white)}
+.pl-tools{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.pl-days{display:grid;gap:12px;margin-bottom:16px}
+.pl-day{background:#fff;border:1px solid var(--border);border-left:6px solid var(--turmeric);border-radius:14px;padding:14px 16px}
+.pl-day.cooked{border-left-color:var(--leaf);opacity:.7}
+.pl-day-top{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.pl-day-top h3{margin:0;color:var(--green-dark);font-size:19px;font-family:Georgia,serif}
+.pl-tag{font-size:13px;background:#fff0d6;color:#7a4f05;border-radius:99px;padding:2px 10px}.pl-time{font-size:13px;color:var(--muted)}
+.pl-dishes{list-style:none;margin:10px 0;padding:0}.pl-dishes li{padding:6px 0;font-size:17px}.pl-dishes a{color:var(--green);font-weight:700}
+.pl-dishes small{color:var(--muted)}.pl-cook{margin-left:8px;font-size:14px;font-weight:600!important;white-space:nowrap}
+.pl-day-act{display:flex;justify-content:space-between;align-items:center}
+.pl-link{background:none;border:0;color:var(--green);font:inherit;font-weight:700;text-decoration:underline;cursor:pointer;padding:4px 0}
+.pl-done{cursor:pointer;font-weight:600;color:var(--green-dark)}.pl-done input,.pl-buy input{width:20px;height:20px;accent-color:var(--green);vertical-align:-4px}
+.pl-chat{display:flex;flex-direction:column;gap:8px;margin:12px 0}
+.pl-msg{margin:0;padding:10px 14px;border-radius:14px;max-width:92%;line-height:1.45}
+.pl-msg.me{align-self:flex-end;background:var(--green);color:#fff}.pl-msg.enna{align-self:flex-start;background:var(--green-soft);color:var(--green-dark)}
+.pl-askform{display:flex;gap:8px}.pl-askform .pl-btn{flex:none}
+.pl-buy{list-style:none;padding:0;margin:8px 0}.pl-buy li{padding:6px 0;font-size:17px}.pl-buy small{color:var(--muted)}
+.pl-det summary{cursor:pointer;font-weight:700;color:var(--green);padding:8px 0}.pl-det h4{margin:12px 0 4px;color:var(--green-dark)}.pl-q{margin:0 0 6px;padding-left:20px;color:var(--text)}
+.pl-welcome{background:var(--green-soft)}
+noscript .pl-card{background:#fff8e6}
+</style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="/" aria-label="Enna Samayal home">
+      <span class="brand-mark" aria-hidden="true">இ</span>
+      <span class="brand-name">Enna Samayal</span>
+    </a>
+    <div class="header-right">
+      <a class="nav-saved" href="/planner.html">📅 Plan my week</a>
+      <a class="nav-saved" href="/saved.html">♥ Saved<span class="saved-count"></span></a>
+      <span class="header-tagline">YOUR TAMIL KITCHEN COMPANION</span>
+    </div>
+  </header>
+  <div class="kolam-border" aria-hidden="true"></div>
+  <main class="pl-wrap">
+    <div class="pl-hero">
+      <h1>Plan your week of meals</h1>
+      <p>Answer a few quick questions and get a Monday to Sunday plan with recipes, quantities for your household and a shopping list. Free, no sign-up.</p>
+    </div>
+    <div id="planner"><noscript><section class="pl-card"><p>The planner needs JavaScript. Please turn it on, or <a href="/">browse recipes</a> instead.</p></section></noscript></div>
+  </main>
+  <script src="/enna.js"></script>
+  <script src="/planner_data.js"></script>
+  <script>(function () {
+  "use strict";
+    // ---- Servings scaler: recipes are written for 2 people ----
+  const FRAC = { "¼": 0.25, "½": 0.5, "¾": 0.75, "⅓": 1 / 3, "⅔": 2 / 3 };
+  const FRAC_OUT = ["", "¼", "½", "¾"];
+
+  function toNumber(text) {
+    let total = 0;
+    let found = false;
+    const m = /^(\d+(?:\.\d+)?)?([¼½¾⅓⅔])?$/.exec(text);
+    if (!m || (!m[1] && !m[2])) return null;
+    if (m[1]) { total += parseFloat(m[1]); found = true; }
+    if (m[2]) { total += FRAC[m[2]]; found = true; }
+    return found ? total : null;
+  }
+
+  // 2.5 -> "2½", 0.25 -> "¼"
+  function niceFraction(value, step) {
+    const rounded = Math.round(value / step) * step;
+    let whole = Math.floor(rounded + 1e-9);
+    let part = Math.round((rounded - whole) * 4);
+    if (part === 4) { whole += 1; part = 0; }
+    if (whole === 0 && part === 0) return "¼";
+    return (whole ? String(whole) : "") + FRAC_OUT[part];
+  }
+
+  function trimDecimal(value) {
+    return String(Math.round(value * 100) / 100);
+  }
+
+  // Returns {text, unit} for a scaled amount.
+  function formatAmount(value, unit) {
+    if (unit === "g") {
+      if (value >= 1000) return trimDecimal(value / 1000) + " kg";
+      return Math.max(5, Math.round(value / 5) * 5) + " g";
+    }
+    if (unit === "ml") {
+      if (value >= 1000) { const l = trimDecimal(value / 1000); return l + (l === "1" ? " litre" : " litres"); }
+      return Math.max(5, Math.round(value / 5) * 5) + " ml";
+    }
+    if (unit === "tsp" || unit === "tbsp") {
+      let tsp = unit === "tsp" ? value : value * 3;
+      if (tsp >= 3) {
+        const tbsp = tsp / 3;
+        return niceFraction(tbsp, tbsp >= 4 ? 0.5 : 0.25) + " tbsp";
+      }
+      return niceFraction(tsp, 0.25) + " tsp";
+    }
+    if (unit === "cup") {
+      return niceFraction(value, 0.25) + (value > 1 ? " cups" : " cup");
+    }
+    return null;
+  }
+
+  const MEASURES = ["g", "ml", "tsp", "tbsp", "cup"];
+  const COUNT_UNITS = ["can", "slice", "clove", "bunch", "sprig", "piece", "stick"];
+
+  function pluralWord(word) {
+    if (/s$/.test(word)) return word;
+    if (/(?:tomato|potato)$/.test(word)) return word + "es";
+    if (/chilli$/.test(word)) return word.slice(0, -1) + "ies";
+    if (/leaf$/.test(word)) return word.slice(0, -4) + "leaves";
+    return word + "s";
+  }
+
+  // Scales the first amount in an ingredient line. Lines with no amount
+  // ("Salt to taste") are returned unchanged.
+  function scaleLine(text, factor) {
+    if (factor === 1) return text;
+    const re = /^((?:About |Juice of )?)((?:\d+(?:\.\d+)?)?[¼½¾⅓⅔]?)(?:\s*[–-]\s*((?:\d+(?:\.\d+)?)?[¼½¾⅓⅔]?))?(\s+)(.*)$/;
+    const m = re.exec(text);
+    if (!m) return text;
+    const lo = toNumber(m[2]);
+    if (lo === null) return text;
+    const hi = m[3] !== undefined && m[3] !== "" ? toNumber(m[3]) : null;
+    const prefix = m[1], gap = m[4];
+    let rest = m[5];
+
+    const unitMatch = /^(g|kg|ml|l|tsp|tbsp|cups?)\b/.exec(rest);
+    if (unitMatch) {
+      let unit = unitMatch[1].replace(/^cups$/, "cup");
+      let a = lo, b = hi;
+      if (unit === "kg") { a *= 1000; if (b !== null) b *= 1000; unit = "g"; }
+      if (unit === "l") { a *= 1000; if (b !== null) b *= 1000; unit = "ml"; }
+      const after = rest.slice(unitMatch[0].length);
+      const big = formatAmount((b !== null ? b : a) * factor, unit);
+      if (b === null) return prefix + big + after;
+      // Range: use the unit chosen for the larger value for both ends.
+      const bigUnit = big.replace(/^[\d.¼½¾⅓⅔]+\s*/, "");
+      let lowText = formatAmount(a * factor, unit);
+      let lowUnit = lowText.replace(/^[\d.¼½¾⅓⅔]+\s*/, "");
+      if ((bigUnit === "kg" && unit === "g") || (/^litre/.test(bigUnit) && unit === "ml")) {
+        // show both ends in the big unit, e.g. 0.5–1 litre
+        lowText = trimDecimal(a * factor / 1000);
+        lowUnit = bigUnit;
+      }
+      if (lowUnit === bigUnit) {
+        return prefix + lowText.replace(/\s*[^\d.¼½¾⅓⅔].*$/, "") + "–" + big + after;
+      }
+      return prefix + lowText + "–" + big + after;
+    }
+
+    // Counted things: 2 tomatoes, 1 can, 3 eggs
+    const scaled = (b) => {
+      const v = b * factor;
+      return v >= 5 ? String(Math.round(v)) : niceFraction(v, 0.5);
+    };
+    const loText = scaled(lo);
+    const amount = hi === null ? loText : loText + "–" + scaled(hi);
+    const top = (hi === null ? lo : hi) * factor;
+    if (lo <= 1 && top > 1 && (hi === null || hi <= 1)) {
+      const first = rest.split(/[\s,(]/)[0];
+      if (COUNT_UNITS.includes(first)) {
+        rest = pluralWord(first) + rest.slice(first.length);
+      } else {
+        const headEnd = rest.search(/,| \(| and | or /);
+        const head = headEnd === -1 ? rest : rest.slice(0, headEnd);
+        const tail = headEnd === -1 ? "" : rest.slice(headEnd);
+        const words = head.split(" ");
+        words[words.length - 1] = pluralWord(words[words.length - 1]);
+        rest = words.join(" ") + tail;
+      }
+    }
+    return prefix + amount + gap + rest;
+  }
+
+  const SERVING_CHOICES = [2, 4, 6, 10, 20, 30];
+
+  function scaleNote(servings, usesRice) {
+    const notes = [];
+    if (servings >= 6) {
+      notes.push("Cooking for a crowd? Use a large, wide pot and cook in batches if needed. Cooking time can be a little longer than shown.");
+    }
+    if (servings >= 10) {
+      notes.push("Add salt, chilli and spices in stages and taste as you go. Big batches rarely need the full scaled amount.");
+      if (usesRice) {
+        notes.push("Rice in a big covered pot loses less steam, so start with about 10% less water than shown and top up if needed.");
+      }
+    }
+    return notes;
+  }
+
+  var DISHES = window.ENNA_PLAN || [];
+  var BY_SLUG = {};
+  DISHES.forEach(function (d) { BY_SLUG[d.s] = d; });
+  var DAYS = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
+  var KEY = "enna_plan_v1";
+  var STAPLES = { onion: 1, tomato: 1, garlic: 1, ginger: 1, green_chilli: 1, coriander: 1, curry_leaves: 1, lemon: 1, salt: 1, oil: 1, turmeric: 1, red_chilli: 1, black_pepper: 1, cumin: 1, mustard_seeds: 1, asafoetida: 1, chilli_powder: 1, coriander_powder: 1, garam_masala: 1, sambar_powder: 1, rasam_powder: 1, tamarind: 1, fenugreek: 0 };
+  var LABEL = { rice: "Rice", lentils: "Dal (any lentils)", toor_dal: "Toor dal", chana_dal: "Chana dal", urad_dal: "Urad dal", aubergine: "Brinjal (aubergine)", chickpeas: "Chickpeas", rajma: "Rajma", paneer: "Paneer", curd: "Curd", milk: "Milk", egg: "Eggs", chicken: "Chicken", fish: "Fish", potato: "Potato", carrot: "Carrot", beans: "Beans", cabbage: "Cabbage", cauliflower: "Cauliflower", okra: "Okra (ladies finger)", beetroot: "Beetroot", spinach: "Spinach / greens", pumpkin: "Pumpkin", drumstick: "Drumstick", raw_banana: "Raw banana", capsicum: "Capsicum", peas: "Green peas", cucumber: "Cucumber", coconut: "Coconut", peanuts: "Peanuts", wheat_flour: "Wheat flour (atta)", gram_flour: "Gram flour (besan)", rava: "Rava (semolina)", poha: "Poha", oats: "Oats", vermicelli: "Vermicelli (semiya)", dosa_batter: "Idli/dosa batter", bread: "Bread", poppy_seeds: "Poppy seeds", fenugreek: "Methi leaves", coriander: "Coriander leaves", onion: "Onion", tomato: "Tomato", tamarind: "Tamarind", red_chilli: "Dried red chillies", black_pepper: "Black pepper", cumin: "Cumin", cashews: "Cashews", lemon: "Lemon", mint: "Mint" };
+  var VEGS = ["potato", "onion", "tomato", "carrot", "beans", "cabbage", "cauliflower", "aubergine", "okra", "beetroot", "spinach", "pumpkin", "drumstick", "raw_banana", "capsicum", "peas", "cucumber"];
+  var PANTRY = ["lentils", "chickpeas", "rajma", "paneer", "curd", "coconut", "egg", "wheat_flour", "gram_flour", "rava", "dosa_batter"];
+
+  function el(tag, cls, text) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text != null) e.textContent = text;
+    return e;
+  }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  function load() { try { return JSON.parse(localStorage.getItem(KEY) || "null"); } catch (e) { return null; } }
+  function store(v) { try { localStorage.setItem(KEY, JSON.stringify(v)); } catch (e) {} }
+  function clear() { try { localStorage.removeItem(KEY); } catch (e) {} }
+  function rngFor(seed) {
+    var a = seed >>> 0;
+    return function () {
+      a |= 0; a = (a + 0x6D2B79F5) | 0;
+      var t = Math.imul(a ^ (a >>> 15), 1 | a);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+
+  // ---------- state ----------
+  var state = { people: 2, diet: "veg", nvDays: 2, rice: "mixed", have: [], goal: "balanced", rules: [], note: "" };
+  var plan = null; // { seed, days: [{slugs:[...], seed, cooked}], created }
+  var step = 0;
+  var STEPS = ["who", "diet", "rice", "veg", "goal"];
+
+  var root = document.getElementById("planner");
+
+  // ---------- rules (Ask Enna) ----------
+  var RULES = {
+    lessOil: { label: "Less oil", test: function (d) { return d.o || d.r; } },
+    noOnionGarlic: { label: "No onion / garlic", test: function (d) { return d.f.indexOf("onion") > -1 || d.f.indexOf("garlic") > -1; } },
+    noCoconut: { label: "No coconut", test: function (d) { return d.f.indexOf("coconut") > -1; } },
+    noDairy: { label: "No milk / curd / paneer / ghee", test: function (d) { return d.f.indexOf("dairy") > -1; } },
+    noEgg: { label: "No egg", test: function (d) { return d.v === 1; } },
+    noPeanut: { label: "No peanuts", test: function (d) { return d.f.indexOf("peanut") > -1; } },
+    noNuts: { label: "No nuts", test: function (d) { return d.f.indexOf("nut") > -1 || d.f.indexOf("peanut") > -1; } },
+    noWheat: { label: "No wheat / semolina", test: function (d) { return d.f.indexOf("wheat") > -1; } },
+    noTamarind: { label: "No tamarind", test: function (d) { return d.f.indexOf("tamarind") > -1; } },
+    mild: { label: "Mild spice", test: function () { return false; } },
+    protein: { label: "More protein", test: function () { return false; } },
+    quick: { label: "Quick meals", test: function (d) { return d.t > 30; } },
+    budget: { label: "Budget", test: function () { return false; } },
+    light: { label: "Light and healthy", test: function (d) { return d.o || d.r; } }
+  };
+  function hasRule(id) { return state.rules.indexOf(id) > -1; }
+  function addRule(id) { if (!hasRule(id)) state.rules.push(id); }
+
+  // ---------- generator ----------
+  function allowed(d, relax) {
+    if (state.diet === "veg" && d.v > 0) return false;
+    if (state.diet === "egg" && d.v === 2) return false;
+    for (var i = 0; i < state.rules.length; i++) {
+      var r = RULES[state.rules[i]];
+      if (r && r.test(d)) {
+        if (relax && (state.rules[i] === "quick")) continue;
+        return false;
+      }
+    }
+    return true;
+  }
+  function haveSet() {
+    var s = {};
+    state.have.forEach(function (k) { s[k] = 1; });
+    return s;
+  }
+  function score(d, ctx, rng) {
+    var have = haveSet();
+    var sc = rng() * 1.0;
+    var need = d.m.filter(function (k) { return !STAPLES[k]; });
+    need.forEach(function (k) { sc += have[k] ? 1.3 : -0.35; });
+    if (ctx.prevKeys) {
+      need.forEach(function (k) { if (ctx.prevKeys[k] && k !== "rice") sc -= 0.9; });
+    }
+    var g = state.goal;
+    if (hasRule("light") || g === "light") { if (d.o || d.r) sc -= 2; if (d.l) sc += 0.8; }
+    if (hasRule("protein") || g === "protein") sc += 1.2 * d.p;
+    if (hasRule("budget") || g === "budget") { sc += d.c ? 1 : -0.5; if (d.v === 2 || d.m.indexOf("paneer") > -1) sc -= 1.5; }
+    if (hasRule("quick") || g === "quick") { if (d.t > 30) sc -= 1.5; else sc += 0.6; }
+    return sc;
+  }
+  function pick(kinds, ctx, rng, nvWanted, used, flt) {
+    function run(relax, nvMode) {
+      var pool = DISHES.filter(function (d) {
+        if (kinds.indexOf(d.k) < 0) return false;
+        if (used[d.s]) return false;
+        if (flt && !flt(d)) return false;
+        if (!allowed(d, relax)) return false;
+        if (nvMode === "nv" && d.v === 0) return false;
+        if (nvMode === "veg" && d.v > 0) return false;
+        return true;
+      });
+      return pool;
+    }
+    var modes = nvWanted ? ["nv", "any"] : ["veg"];
+    for (var i = 0; i < modes.length; i++) {
+      var pool = run(false, modes[i]);
+      if (!pool.length) pool = run(true, modes[i]);
+      if (pool.length) {
+        var best = null, bs = -1e9;
+        pool.forEach(function (d) { var s = score(d, ctx, rng); if (s > bs) { bs = s; best = d; } });
+        return best;
+      }
+    }
+    if (!ctx.again) { ctx.again = true; var r = pick(kinds, ctx, rng, nvWanted, {}, flt); ctx.again = false; return r; }
+    return null;
+  }
+  function nvDayIndexes() {
+    if (state.diet === "veg") return {};
+    var order = [6, 2, 4, 0, 3, 1, 5], out = {};
+    for (var i = 0; i < state.nvDays && i < 7; i++) out[order[i]] = 1;
+    return out;
+  }
+  function riceDayIndexes() {
+    var out = {};
+    if (state.rice === "every") for (var i = 0; i < 7; i++) out[i] = 1;
+    else if (state.rice === "mixed") [0, 2, 4, 6].forEach(function (i) { out[i] = 1; });
+    else [2, 6].forEach(function (i) { out[i] = 1; });
+    return out;
+  }
+  function buildDay(i, seed, used, prevKeys) {
+    var rng = rngFor(seed * 31 + i * 97 + 7);
+    var nv = !!nvDayIndexes()[i];
+    var rice = !!riceDayIndexes()[i];
+    var ctx = { prevKeys: prevKeys };
+    var picks = [];
+    var variety = state.rice === "every" ? (i % 3 === 1) : (i === 6);
+    var a, b;
+    if (rice) {
+      if (variety) {
+        a = pick(["rice"], ctx, rng, nv, used);
+        if (a) { used[a.s] = 1; picks.push(a); }
+        var wantNv = nv && (!a || a.v === 0);
+        var flt = a && a.n === "Ven Pongal" ? function (d) { return d.sd; }
+          : a && a.n === "Chicken Biryani" ? function (d) { return d.n === "Cucumber Raita"; }
+          : a && a.n === "Egg Fried Rice" ? function () { return false; }
+          : function (d) { return !d.sd || d.k === "chutney"; };
+        b = wantNv ? (pick(["dry"], ctx, rng, true, used, flt) || pick(["gravy", "dry"], ctx, rng, true, used, flt))
+                   : pick(["chutney", "dry", "gravy"], ctx, rng, false, used, flt);
+        if (b) { used[b.s] = 1; picks.push(b); }
+      } else {
+        a = pick(["gravy"], ctx, rng, nv, used);
+        if (a) { used[a.s] = 1; picks.push(a); }
+        b = pick(["dry"], ctx, rng, nv && (!a || a.v === 0), used);
+        if (b) { used[b.s] = 1; picks.push(b); }
+        picks.unshift({ s: "", n: "Steamed rice", t: 20, k: "base", v: 0, m: ["rice"] });
+      }
+    } else {
+      a = pick(["tiffin"], ctx, rng, nv && DISHES.some(function (d) { return d.k === "tiffin" && d.v > 0 && allowed(d, true); }), used);
+      if (a) { used[a.s] = 1; picks.push(a); }
+      var needNv = nv && (!a || a.v === 0);
+      if (needNv) b = pick(["gravy", "dry"], ctx, rng, true, used);
+      else if (a && a.tp === "0") b = null;
+      else if (a && a.tp === "S") b = pick(["chutney", "gravy"], ctx, rng, false, used, function (d) { return d.sd; });
+      else b = pick(["gravy", "dry", "chutney"], ctx, rng, false, used, function (d) { return !d.sd; });
+      if (b) { used[b.s] = 1; picks.push(b); }
+    }
+    return picks.filter(Boolean).map(function (d) { return d.s || "__rice"; });
+  }
+  function dishOf(slug) {
+    if (slug === "__rice") return { s: "", n: "Steamed rice", t: 20, k: "base", v: 0, m: ["rice"], i: ["150 g rice per 2 people", "Water, salt"] };
+    return BY_SLUG[slug];
+  }
+  function generate(seed) {
+    var used = {}, days = [], prev = null;
+    for (var i = 0; i < 7; i++) {
+      var slugs = buildDay(i, seed, used, prev);
+      var keys = {};
+      slugs.forEach(function (s) { var d = dishOf(s); if (d) d.m.forEach(function (k) { keys[k] = 1; }); });
+      prev = keys;
+      days.push({ slugs: slugs, seed: seed, cooked: false });
+    }
+    return { seed: seed, days: days, created: Date.now() };
+  }
+  function rerollDay(i) {
+    var used = {};
+    plan.days.forEach(function (d, j) { if (j !== i) d.slugs.forEach(function (s) { used[s] = 1; }); });
+    var newSeed = Math.floor(Math.random() * 1e9);
+    var prev = null;
+    if (i > 0) { prev = {}; plan.days[i - 1].slugs.forEach(function (s) { var d = dishOf(s); if (d) d.m.forEach(function (k) { prev[k] = 1; }); }); }
+    var slugs = buildDay(i, newSeed, used, prev);
+    if (slugs.length) { plan.days[i].slugs = slugs; plan.days[i].cooked = false; }
+  }
+
+  // ---------- text helpers ----------
+  function dayTitle(day) {
+    return day.slugs.map(function (s) { var d = dishOf(s); return d ? d.n : ""; }).filter(Boolean).join(" + ");
+  }
+  function minutes(day) {
+    var t = 0;
+    day.slugs.forEach(function (s) { var d = dishOf(s); if (d && d.k !== "base") t = Math.max(t, d.t); });
+    return t;
+  }
+  function planText() {
+    var lines = ["My week of meals (Enna Samayal)", ""];
+    plan.days.forEach(function (day, i) { lines.push(DAYS[i] + ": " + dayTitle(day)); });
+    var buy = buyList();
+    if (buy.length) { lines.push("", "To buy:"); buy.forEach(function (b) { lines.push("- " + b.name); }); }
+    lines.push("", "Plan yours free: https://ennasamayal.com/planner.html");
+    return lines.join("\n");
+  }
+  function buyList() {
+    var have = haveSet(), seen = {}, out = [];
+    plan.days.forEach(function (day, i) {
+      day.slugs.forEach(function (s) {
+        var d = dishOf(s); if (!d) return;
+        d.m.forEach(function (k) {
+          if (have[k] || STAPLES[k] || k === "rice") return;
+          if (!seen[k]) { seen[k] = { name: LABEL[k] || k.replace(/_/g, " "), days: [] }; out.push(seen[k]); }
+          if (seen[k].days.indexOf(DAYS[i].slice(0, 3)) < 0) seen[k].days.push(DAYS[i].slice(0, 3));
+        });
+      });
+    });
+    return out;
+  }
+  function persist() { store({ state: state, plan: plan }); }
+
+  // ---------- rendering ----------
+  function clearRoot() { root.replaceChildren(); }
+  function stepper(label, value, min, max, onChange) {
+    var wrap = el("div", "pl-stepper");
+    var minus = el("button", "pl-step-btn", "−"); minus.type = "button"; minus.setAttribute("aria-label", "Less " + label);
+    var plus = el("button", "pl-step-btn", "+"); plus.type = "button"; plus.setAttribute("aria-label", "More " + label);
+    var out = el("strong", "pl-step-val", String(value));
+    minus.addEventListener("click", function () { if (value > min) { value--; out.textContent = value; onChange(value); } });
+    plus.addEventListener("click", function () { if (value < max) { value++; out.textContent = value; onChange(value); } });
+    wrap.append(minus, out, plus);
+    return wrap;
+  }
+  function choice(options, current, onPick) {
+    var box = el("div", "pl-choices");
+    options.forEach(function (o) {
+      var b = el("button", "pl-choice" + (o.id === current ? " on" : ""));
+      b.type = "button";
+      b.appendChild(el("span", "pl-choice-icon", o.icon));
+      var t = el("span", "pl-choice-text");
+      t.appendChild(el("strong", "", o.title));
+      if (o.sub) t.appendChild(el("small", "", o.sub));
+      b.appendChild(t);
+      b.addEventListener("click", function () { onPick(o.id); });
+      box.appendChild(b);
+    });
+    return box;
+  }
+  function chips(list, selected, onToggle) {
+    var box = el("div", "pl-chips");
+    list.forEach(function (k) {
+      var on = selected.indexOf(k) > -1;
+      var b = el("button", "pl-chip" + (on ? " on" : ""), (LABEL[k] || k));
+      b.type = "button"; b.setAttribute("aria-pressed", on ? "true" : "false");
+      b.addEventListener("click", function () { onToggle(k); });
+      box.appendChild(b);
+    });
+    return box;
+  }
+  function progress() {
+    var p = el("div", "pl-progress");
+    STEPS.forEach(function (s, i) { p.appendChild(el("span", "pl-dot" + (i <= step ? " on" : ""))); });
+    return p;
+  }
+  function nav(canBack, nextLabel, onNext) {
+    var n = el("div", "pl-nav");
+    if (canBack) { var b = el("button", "pl-btn", "← Back"); b.type = "button"; b.addEventListener("click", function () { step--; renderWizard(); }); n.appendChild(b); }
+    var x = el("button", "pl-btn main", nextLabel); x.type = "button"; x.addEventListener("click", onNext);
+    n.appendChild(x);
+    return n;
+  }
+  function renderWizard() {
+    clearRoot();
+    var card = el("section", "pl-card");
+    card.appendChild(progress());
+    var name = STEPS[step];
+    if (name === "who") {
+      card.appendChild(el("h2", "", "Who are you cooking for?"));
+      card.appendChild(el("p", "pl-sub", "Quantities in every recipe and the shopping list will match."));
+      card.appendChild(choice([
+        { id: 1, icon: "🎓", title: "Just me", sub: "Student or bachelor, 1 person" },
+        { id: 2, icon: "👫", title: "Two of us", sub: "Couple, 2 people" },
+        { id: 4, icon: "👨‍👩‍👧", title: "Family", sub: "3 or more people" }
+      ], state.people === 1 ? 1 : (state.people === 2 ? 2 : 4), function (v) { state.people = v === 4 ? Math.max(4, state.people > 2 ? state.people : 4) : v; renderWizard(); }));
+      if (state.people > 2) {
+        var row = el("div", "pl-row");
+        row.appendChild(el("span", "", "How many people?"));
+        row.appendChild(stepper("people", state.people, 3, 12, function (v) { state.people = v; }));
+        card.appendChild(row);
+      }
+      card.appendChild(nav(false, "Next →", function () { step++; renderWizard(); }));
+    } else if (name === "diet") {
+      card.appendChild(el("h2", "", "What do you eat?"));
+      card.appendChild(choice([
+        { id: "veg", icon: "🥦", title: "Vegetarian", sub: "No eggs, no meat, no fish" },
+        { id: "egg", icon: "🥚", title: "Veg and eggs", sub: "Eggs on some days" },
+        { id: "nonveg", icon: "🍗", title: "Non-veg too", sub: "Chicken, fish and eggs" }
+      ], state.diet, function (v) { state.diet = v; if (v !== "veg" && !state.nvDays) state.nvDays = 2; renderWizard(); }));
+      if (state.diet !== "veg") {
+        var row2 = el("div", "pl-row");
+        row2.appendChild(el("span", "", "Non-veg days in the week?"));
+        row2.appendChild(stepper("non-veg days", state.nvDays, 1, 7, function (v) { state.nvDays = v; }));
+        card.appendChild(row2);
+        card.appendChild(el("p", "pl-sub", "The other days will be vegetarian."));
+      }
+      card.appendChild(nav(true, "Next →", function () { step++; renderWizard(); }));
+    } else if (name === "rice") {
+      card.appendChild(el("h2", "", "How much rice?"));
+      card.appendChild(choice([
+        { id: "every", icon: "🍚", title: "Rice every day", sub: "Plain rice with a curry, or a rice dish" },
+        { id: "mixed", icon: "🍛", title: "Mixed", sub: "Rice on about 4 days, tiffin or roti on the others" },
+        { id: "little", icon: "🫓", title: "Little rice", sub: "Mostly dosa, idli, roti and upma" }
+      ], state.rice, function (v) { state.rice = v; renderWizard(); }));
+      card.appendChild(nav(true, "Next →", function () { step++; renderWizard(); }));
+    } else if (name === "veg") {
+      card.appendChild(el("h2", "", "Which vegetables do you have?"));
+      card.appendChild(el("p", "pl-sub", "Tap what is already in your kitchen. The plan will use them first. Skip this if you will shop fresh."));
+      card.appendChild(el("h3", "pl-h3", "Vegetables"));
+      card.appendChild(chips(VEGS, state.have, function (k) { var i = state.have.indexOf(k); if (i > -1) state.have.splice(i, 1); else state.have.push(k); renderWizard(); }));
+      card.appendChild(el("h3", "pl-h3", "Other things at home"));
+      card.appendChild(chips(PANTRY, state.have, function (k) { var i = state.have.indexOf(k); if (i > -1) state.have.splice(i, 1); else state.have.push(k); renderWizard(); }));
+      card.appendChild(nav(true, "Next →", function () { step++; renderWizard(); }));
+    } else {
+      card.appendChild(el("h2", "", "What matters most this week?"));
+      card.appendChild(choice([
+        { id: "balanced", icon: "🌿", title: "Everyday balanced", sub: "A good mix" },
+        { id: "light", icon: "🥗", title: "Light and healthy", sub: "Less oil, more dal and vegetables" },
+        { id: "protein", icon: "💪", title: "More protein", sub: "Dal, paneer, eggs, chickpeas" },
+        { id: "budget", icon: "💷", title: "Budget", sub: "Low-cost, simple ingredients" },
+        { id: "quick", icon: "⏱", title: "Quick meals", sub: "Mostly 30 minutes or less" }
+      ], state.goal, function (v) { state.goal = v; renderWizard(); }));
+      card.appendChild(el("p", "pl-sub", "Anything to avoid or change? Write it in your own words, for example: not much oil, no onion garlic, no coconut."));
+      var ta = document.createElement("input");
+      ta.type = "text"; ta.className = "pl-input"; ta.value = state.note; ta.placeholder = "e.g. I don't want much oil";
+      ta.setAttribute("aria-label", "Anything to avoid or change");
+      ta.addEventListener("input", function () { state.note = ta.value; });
+      card.appendChild(ta);
+      card.appendChild(nav(true, "Make my week →", function () {
+        var reply = applyMessage(state.note, true);
+        plan = generate(Math.floor(Math.random() * 1e9));
+        persist();
+        renderPlan(reply);
+      }));
+    }
+    root.appendChild(card);
+    root.scrollIntoView({ block: "start" });
+  }
+
+  // ---------- Ask Enna ----------
+  var SUBS = [
+    { re: /tamarind|puli|imli/, a: "Instead of tamarind: use lemon juice (add it at the end, off the heat) or a ripe tomato. Use about 1 tbsp lemon juice for a small lime-sized ball of tamarind." },
+    { re: /coconut milk/, a: "Instead of coconut milk: thin curd or milk with a spoon of ground cashews or poppy seeds gives a creamy finish. Add it off the heat." },
+    { re: /coconut|thengai/, a: "Instead of coconut: ground roasted peanuts, roasted gram (pottukadalai) or a little curd works in chutneys and kootu. For poriyal, just leave it out or add a squeeze of lemon." },
+    { re: /curd|yogurt|yoghurt|dahi/, a: "Instead of curd: a little lemon juice or tamarind water gives sourness. For creaminess in gravies use ground cashews or a spoon of coconut." },
+    { re: /cream|butter/, a: "Instead of cream or butter: ground cashews or a spoon of milk, or just a little extra tomato. A small spoon of ghee or oil gives richness." },
+    { re: /ghee/, a: "Instead of ghee: use a little oil. For tempering, any plain oil is fine." },
+    { re: /paneer/, a: "Instead of paneer: firm tofu, boiled chickpeas, or boiled eggs cut in half all work in the same gravies." },
+    { re: /onion/, a: "Instead of onion: use more tomato, and add a pinch of asafoetida (hing) and some ginger for depth. Grated cabbage or sliced capsicum can bulk up dry dishes." },
+    { re: /garlic/, a: "Instead of garlic: use a pinch of asafoetida (hing) and a little extra ginger." },
+    { re: /ginger/, a: "Instead of ginger: dry ginger powder (sukku), about a quarter of the amount, or just leave it out." },
+    { re: /green chilli|chilli|chili/, a: "Instead of green chillies: use a little black pepper, or a pinch of chilli powder. For kids, leave the chilli out and add pepper or chilli at the table." },
+    { re: /jaggery|sugar/, a: "Jaggery and sugar swap 1 to 1. In most savoury dishes you can also leave it out." },
+    { re: /egg/, a: "Instead of egg: for bhurji use crumbled paneer or tofu; for fried rice use paneer, peas and beans." },
+    { re: /rice/, a: "Instead of rice: try millets such as ragi or foxtail millet, broken wheat (dalia), or chapati. Cooking times vary, so follow the pack." },
+    { re: /curry leaves/, a: "Instead of curry leaves: a small bay leaf or a few coriander stems. The flavour will be different but pleasant." },
+    { re: /tomato/, a: "Instead of tomato: a little tamarind water or lemon juice for sourness, or a spoon of curd added at the end." },
+    { re: /oil/, a: null }
+  ];
+  var OIL_TIPS = [
+    "Use a non-stick pan so that 1 tsp of oil is enough where you would normally use 1 tbsp.",
+    "Measure oil with a spoon, not by pouring from the bottle.",
+    "Steam or pressure-cook the vegetables first, then temper with just a little oil.",
+    "Choose dishes such as idli, dosa, rasam, dal and steamed or boiled vegetables.",
+    "Dry-roast spices and use curd or a splash of water to loosen masalas instead of more oil.",
+    "Bake or air-fry instead of deep-frying, where you have the equipment."
+  ];
+  var MEDICAL = /diabet|sugar patient|blood pressure|\bbp\b|cholesterol|kidney|thyroid|pregnan|heart|weight loss|lose weight|gain weight|fatty liver|pcos|ibs|gastric|ulcer|cancer|medicine|allerg/;
+  function reply(parts) { return parts.filter(Boolean); }
+  function applyMessage(raw, silent) {
+    var t = String(raw || "").toLowerCase().trim();
+    if (!t) return [];
+    var out = [], changed = false;
+    function rule(id, say) { if (!hasRule(id)) { addRule(id); changed = true; out.push(say); } else out.push("I have already applied: " + RULES[id].label.toLowerCase() + "."); }
+    if (MEDICAL.test(t)) {
+      out.push("I can't give medical or diet advice for health conditions or allergies, because every person needs something different. Please check with your doctor or a registered dietitian. I can still keep this plan simple and light if you like: just say \"less oil\".");
+    }
+    var asksSub = /instead of|alternative|alternate|substitute|replace|without|can't use|cannot use|don't have|do not have|no (tamarind|coconut|curd|onion|garlic|ginger|paneer|butter|cream|egg)/.test(t);
+    var handledSub = false;
+    if (asksSub && !/oil/.test(t.replace(/boil|foil|toil/g, ""))) {
+      for (var i = 0; i < SUBS.length; i++) {
+        if (SUBS[i].a && SUBS[i].re.test(t)) { out.push(SUBS[i].a); handledSub = true; break; }
+      }
+    }
+    if (/\boil\b|oily|ennai|greasy|fried|deep fr|less fat|low fat|non.?oily/.test(t.replace(/boil/g, ""))) {
+      rule("lessOil", "Done: I have taken out the fried and oil-rich dishes.");
+      OIL_TIPS.slice(0, 4).forEach(function (x) { out.push("Tip: " + x); });
+    }
+    if (/spic|chilli|chili|khaaram|kaaram|karam|mild|kids|child|baby/.test(t) && !/instead of/.test(t) && !handledSub) {
+      if (!hasRule("mild")) { addRule("mild"); changed = true; }
+      out.push("For milder food: use half the chilli powder and leave out green chillies. Add pepper or chilli at the table for those who like it hot. A spoon of curd or ghee at the end also softens heat.");
+    }
+    if (/no onion|without onion|jain|onion.*garlic|garlic.*onion|vengayam|poondu/.test(t)) rule("noOnionGarlic", "Done: I have removed dishes that use onion or garlic. Use a pinch of asafoetida and a little ginger for flavour.");
+    if (/no coconut|without coconut|coconut allergy|thengai/.test(t)) rule("noCoconut", "Done: no coconut dishes.");
+    if (/vegan|no dairy|no milk|dairy.?free|without (milk|curd|paneer|ghee)|no curd|no paneer|paal/.test(t)) rule("noDairy", "Done: I have removed dishes with milk, curd, paneer, ghee or butter. Always check labels on packed food.");
+    if (/no egg|egg.?free|without egg|muttai/.test(t) && !/no eggs? in/.test(t)) rule("noEgg", "Done: no egg dishes.");
+    if (/no peanut|peanut allergy|without peanut/.test(t)) rule("noPeanut", "Done: I have removed dishes that list peanuts. Please check every ingredient yourself, especially with allergies.");
+    if (/no nuts|nut allergy|without nuts|no cashew/.test(t)) rule("noNuts", "Done: I have removed dishes that list nuts. Please check every ingredient yourself, especially with allergies.");
+    if (/no wheat|gluten|without wheat/.test(t)) rule("noWheat", "Done: I have removed dishes that list wheat, rava, bread or semiya. This is not a gluten-free guarantee, so please check labels.");
+    if (/no tamarind|without tamarind/.test(t)) rule("noTamarind", "Done: no tamarind dishes.");
+    if (/protein|muscle|gym|strong/.test(t)) rule("protein", "Done: I have favoured dal, paneer, eggs, chickpeas and similar dishes.");
+    if (/quick|fast|short on time|busy|15 min|20 min|30 min/.test(t)) rule("quick", "Done: I am choosing meals of about 30 minutes or less where I can.");
+    if (/budget|cheap|low cost|save money|affordable/.test(t)) rule("budget", "Done: I am favouring low-cost, simple ingredients.");
+    if (/light|healthy|healthier|steam/.test(t) && !hasRule("light") && !/oil/.test(t)) rule("light", "Done: lighter choices with more dal and vegetables.");
+    if (/low salt|less salt|salt/.test(t) && !/instead/.test(t)) out.push("For less salt: add salt at the end, taste before adding more, and use lemon, pepper, ginger or coriander for flavour. Pickles, papad and packed snacks are often the biggest salt sources.");
+    if (!out.length) {
+      out.push("I didn't quite get that. You can ask things like: \"I don't want much oil\", \"no onion garlic\", \"more protein\", \"quick meals\", \"what can I use instead of tamarind?\".");
+    }
+    if (changed && plan && !silent) { var keep = plan.seed; plan = generate(keep + 1); persist(); }
+    if (changed && silent) { /* plan generated by caller */ }
+    return out;
+  }
+
+  var chat = []; // {who, text}
+  function pushChat(who, text) { chat.push({ who: who, text: text }); }
+
+  function renderPlan(initialReplies) {
+    clearRoot();
+    if (initialReplies && initialReplies.length) {
+      initialReplies.forEach(function (r) { pushChat("enna", r); });
+    }
+    var head = el("section", "pl-card");
+    head.appendChild(el("h2", "", "Your week"));
+    var bits = [state.people + (state.people === 1 ? " person" : " people"),
+      state.diet === "veg" ? "vegetarian" : (state.nvDays + " non-veg day" + (state.nvDays === 1 ? "" : "s")),
+      state.rice === "every" ? "rice every day" : (state.rice === "mixed" ? "rice and tiffin mixed" : "mostly tiffin and roti")];
+    head.appendChild(el("p", "pl-sub", bits.join(" · ")));
+    var tools = el("div", "pl-tools");
+    function tool(label, fn) { var b = el("button", "pl-btn", label); b.type = "button"; b.addEventListener("click", fn); tools.appendChild(b); return b; }
+    tool("🔄 Make a different week", function () { plan = generate(Math.floor(Math.random() * 1e9)); persist(); renderPlan(); });
+    tool("✏️ Change my answers", function () { step = 0; renderWizard(); });
+    var cp = tool("📋 Copy plan", function () {
+      var txt = planText();
+      if (navigator.clipboard) navigator.clipboard.writeText(txt).then(function () { cp.textContent = "✓ Copied"; }, function () { cp.textContent = "Select and copy manually"; });
+    });
+    var wa = el("a", "pl-btn", "💬 Send on WhatsApp");
+    wa.href = "https://wa.me/?text=" + encodeURIComponent(planText()); wa.target = "_blank"; wa.rel = "noopener";
+    tools.appendChild(wa);
+    head.appendChild(tools);
+    root.appendChild(head);
+
+    var list = el("div", "pl-days");
+    plan.days.forEach(function (day, i) {
+      var card = el("article", "pl-day" + (day.cooked ? " cooked" : ""));
+      var top = el("div", "pl-day-top");
+      top.appendChild(el("h3", "", DAYS[i]));
+      var m = minutes(day);
+      var anyNv = day.slugs.some(function (s) { var d = dishOf(s); return d && d.v === 2; });
+      var anyEgg = day.slugs.some(function (s) { var d = dishOf(s); return d && d.v === 1; });
+      if (anyNv) top.appendChild(el("span", "pl-tag", "🍗 Non-veg"));
+      else if (anyEgg) top.appendChild(el("span", "pl-tag", "🥚 Egg"));
+      if (m) top.appendChild(el("span", "pl-time", "⏱ about " + m + " min"));
+      card.appendChild(top);
+      var ul = el("ul", "pl-dishes");
+      day.slugs.forEach(function (s) {
+        var d = dishOf(s); if (!d) return;
+        var li = el("li");
+        if (d.s) {
+          var a = el("a", "", d.n); a.href = "/recipes/" + d.s + ".html";
+          li.appendChild(a);
+          li.appendChild(el("small", "", " · " + d.t + " min"));
+          var go = el("a", "pl-cook", "👩‍🍳 Cook along"); go.href = "/recipes/" + d.s + ".html?cook=1";
+          li.appendChild(go);
+        } else li.appendChild(el("span", "", d.n));
+        ul.appendChild(li);
+      });
+      card.appendChild(ul);
+      var act = el("div", "pl-day-act");
+      var swap = el("button", "pl-link", "🔁 Another idea"); swap.type = "button";
+      swap.addEventListener("click", function () { rerollDay(i); persist(); renderPlan(); });
+      var done = el("label", "pl-done");
+      var cb = document.createElement("input"); cb.type = "checkbox"; cb.checked = !!day.cooked;
+      cb.addEventListener("change", function () { day.cooked = cb.checked; persist(); card.classList.toggle("cooked", cb.checked); });
+      done.append(cb, document.createTextNode(" Cooked"));
+      act.append(swap, done);
+      card.appendChild(act);
+      list.appendChild(card);
+    });
+    root.appendChild(list);
+
+    // Ask Enna
+    var ask = el("section", "pl-card pl-ask");
+    ask.appendChild(el("h2", "", "Ask Enna to change it"));
+    ask.appendChild(el("p", "pl-sub", "Tell me what to change in your own words. For example: I don't want much oil, or what can I use instead of coconut?"));
+    var quick = el("div", "pl-chips");
+    [["Less oil", "I don't want much oil"], ["Less spicy", "make it less spicy"], ["No onion/garlic", "no onion garlic"], ["More protein", "more protein"], ["Quick meals", "quick meals"], ["No coconut", "no coconut"], ["Budget", "budget"]].forEach(function (q) {
+      var b = el("button", "pl-chip", q[0]); b.type = "button";
+      b.addEventListener("click", function () { say(q[1]); });
+      quick.appendChild(b);
+    });
+    ask.appendChild(quick);
+    var log = el("div", "pl-chat"); log.setAttribute("aria-live", "polite");
+    chat.slice(-8).forEach(function (m) { log.appendChild(el("p", "pl-msg " + m.who, m.text)); });
+    ask.appendChild(log);
+    var form = el("form", "pl-askform");
+    var inp = document.createElement("input"); inp.type = "text"; inp.className = "pl-input"; inp.placeholder = "Type here…"; inp.setAttribute("aria-label", "Tell Enna what to change");
+    var go2 = el("button", "pl-btn main", "Ask"); go2.type = "submit";
+    form.append(inp, go2);
+    form.addEventListener("submit", function (e) { e.preventDefault(); if (inp.value.trim()) say(inp.value); });
+    ask.appendChild(form);
+    if (state.rules.length) {
+      var act2 = el("p", "pl-sub", "Applied: " + state.rules.map(function (r) { return RULES[r].label; }).join(", "));
+      var reset = el("button", "pl-link", "Clear changes"); reset.type = "button";
+      reset.addEventListener("click", function () { state.rules = []; plan = generate(plan.seed + 3); persist(); chat = []; renderPlan(); });
+      act2.appendChild(document.createTextNode(" "));
+      act2.appendChild(reset);
+      ask.appendChild(act2);
+    }
+    ask.appendChild(el("p", "pl-fine", "Enna uses simple rules, not a doctor or dietitian. For any health condition or allergy, please ask a professional."));
+    root.appendChild(ask);
+
+    // Shopping list
+    var shop = el("section", "pl-card");
+    shop.appendChild(el("h2", "", "Shopping list"));
+    var buy = buyList();
+    if (!buy.length) shop.appendChild(el("p", "pl-sub", "You already have the main things. Only basics like oil, salt and spices are needed."));
+    else {
+      var ul2 = el("ul", "pl-buy");
+      buy.forEach(function (b) {
+        var li = el("li");
+        var l = document.createElement("label"); var c = document.createElement("input"); c.type = "checkbox";
+        l.append(c, document.createTextNode(" " + b.name));
+        li.appendChild(l);
+        li.appendChild(el("small", "", " · " + b.days.join(", ")));
+        ul2.appendChild(li);
+      });
+      shop.appendChild(ul2);
+    }
+    var det = document.createElement("details"); det.className = "pl-det";
+    det.appendChild(el("summary", "", "Exact quantities for " + state.people + (state.people === 1 ? " person" : " people")));
+    var f = state.people / 2;
+    plan.days.forEach(function (day, i) {
+      day.slugs.forEach(function (s) {
+        var d = dishOf(s); if (!d || !d.i) return;
+        var h = el("h4", "", DAYS[i].slice(0, 3) + ": " + d.n);
+        det.appendChild(h);
+        var u = el("ul", "pl-q");
+        d.i.forEach(function (line) { u.appendChild(el("li", "", s === "__rice" ? (state.people * 75) + " g rice, water and salt" : scaleLine(line, f))); });
+        det.appendChild(u);
+      });
+    });
+    shop.appendChild(det);
+    root.appendChild(shop);
+
+    var foot = el("section", "pl-card");
+    foot.appendChild(el("p", "pl-sub", "Your plan is saved on this device. Come back any day to tick off what you cooked, and make a fresh plan when the new week starts."));
+    var fresh = el("button", "pl-btn", "Start a brand new plan"); fresh.type = "button";
+    fresh.addEventListener("click", function () { clear(); plan = null; state.rules = []; chat = []; step = 0; renderWizard(); });
+    foot.appendChild(fresh);
+    root.appendChild(foot);
+  }
+
+  function say(text) {
+    pushChat("me", text);
+    var replies = applyMessage(text, false);
+    replies.forEach(function (r) { pushChat("enna", r); });
+    persist();
+    renderPlan();
+    var c = document.querySelector(".pl-ask");
+    if (c) c.scrollIntoView({ block: "center" });
+  }
+
+  // ---------- start ----------
+  var saved = load();
+  if (saved && saved.plan && saved.state) {
+    state = saved.state; plan = saved.plan;
+    var ageDays = Math.floor((Date.now() - (plan.created || 0)) / 86400000);
+    var banner = el("section", "pl-card pl-welcome");
+    banner.appendChild(el("h2", "", ageDays >= 6 ? "A new week? 🌿" : "Welcome back 🌿"));
+    banner.appendChild(el("p", "pl-sub", ageDays >= 6 ? "Your last plan is " + ageDays + " days old. Make a fresh one in a few taps, or look at the old one." : "Your week plan is ready. Pick up where you left off."));
+    var r = el("div", "pl-nav");
+    var a1 = el("button", "pl-btn main", ageDays >= 6 ? "Make a fresh plan with same answers" : "Open my plan"); a1.type = "button";
+    a1.addEventListener("click", function () { if (ageDays >= 6) { plan = generate(Math.floor(Math.random() * 1e9)); persist(); } renderPlan(); });
+    var a2 = el("button", "pl-btn", "Start over"); a2.type = "button";
+    a2.addEventListener("click", function () { clear(); plan = null; state = { people: 2, diet: "veg", nvDays: 2, rice: "mixed", have: [], goal: "balanced", rules: [], note: "" }; step = 0; renderWizard(); });
+    r.append(a1, a2); banner.appendChild(r);
+    root.appendChild(banner);
+  } else {
+    renderWizard();
+  }
+})();
+</script>
+</body>
+</html>
