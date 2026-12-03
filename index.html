@@ -21,6 +21,7 @@
       <span class="brand-name">Enna Samayal</span>
     </a>
     <div class="header-right">
+      <a class="nav-saved" href="/planner.html">📅 Plan my week</a>
       <a class="nav-saved" href="/saved.html">♥ Saved<span class="saved-count"></span></a>
       <span class="header-tagline">YOUR TAMIL KITCHEN COMPANION</span>
     </div>
@@ -52,6 +53,15 @@
           Everyday ingredients. Delicious possibilities.
         </div>
 
+        <div class="mode-picker" id="mode-picker">
+          <p class="mode-q">What do you want today?</p>
+          <div class="mode-cards">
+            <button type="button" class="mode-card" data-mode="daily"><span class="mode-ico" aria-hidden="true">🍳</span><strong>Cook something today</strong><small>Tell us what is in your kitchen</small></button>
+            <a class="mode-card" href="/planner.html"><span class="mode-ico" aria-hidden="true">📅</span><strong>Plan my week</strong><small>Monday to Sunday, with a shopping list</small></a>
+            <a class="mode-card" href="/recipes/party-food.html"><span class="mode-ico" aria-hidden="true">🥘</span><strong>Cooking for many people</strong><small>Party and big-quantity dishes</small></a>
+          </div>
+        </div>
+        <div id="cook-area" hidden>
         <form class="chat-form">
           <label class="input-label" for="ingredient-input">
             What ingredients do you have?
@@ -67,6 +77,22 @@
           </div>
           <p class="input-hint">Start with a few ingredients. Tamil names like thakkali and vengayam work too.</p>
         </form>
+        </div>
+        <script>
+        (function () {
+          var area = document.getElementById("cook-area"), picker = document.getElementById("mode-picker");
+          function openDaily() {
+            area.hidden = false;
+            picker.classList.add("picked");
+            var i = document.getElementById("ingredient-input");
+            if (i) { i.focus({ preventScroll: true }); }
+            area.scrollIntoView({ behavior: "smooth", block: "start" });
+          }
+          var btn = picker.querySelector("[data-mode=daily]");
+          btn.addEventListener("click", openDaily);
+          if (/[?&]mode=daily/.test(location.search) || location.hash === "#cook") openDaily();
+        })();
+        </script>
       </div>
 
       <div class="welcome-visual">
