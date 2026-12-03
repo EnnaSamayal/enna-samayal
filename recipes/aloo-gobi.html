@@ -21,7 +21,10 @@
       <span class="brand-mark" aria-hidden="true">இ</span>
       <span class="brand-name">Enna Samayal</span>
     </a>
-    <span class="header-tagline">YOUR TAMIL KITCHEN COMPANION</span>
+    <div class="header-right">
+      <a class="nav-saved" href="/saved.html">♥ Saved<span class="saved-count"></span></a>
+      <span class="header-tagline">YOUR TAMIL KITCHEN COMPANION</span>
+    </div>
   </header>
   <div class="kolam-border" aria-hidden="true"></div>
 
@@ -46,7 +49,11 @@
         <li>🎉 Good for parties</li>
       </ul>
 
-      <p class="share-row"><a class="share-button" href="https://wa.me/?text=Aloo%20Gobi%20-%20ready%20in%2030%20minutes.%20Full%20recipe%3A%20https%3A%2F%2Fennasamayal.com%2Frecipes%2Faloo-gobi.html" target="_blank" rel="noopener">💬 Share on WhatsApp</a></p>
+      <div class="action-row">
+        <button type="button" class="save-button" data-save="aloo-gobi" aria-pressed="false">♡ Save recipe</button>
+        <button type="button" class="cook-button" data-cook>👩‍🍳 Cook mode</button>
+        <a class="share-button" href="https://wa.me/?text=Aloo%20Gobi%20-%20ready%20in%2030%20minutes.%20Full%20recipe%3A%20https%3A%2F%2Fennasamayal.com%2Frecipes%2Faloo-gobi.html" target="_blank" rel="noopener">💬 Share on WhatsApp</a>
+      </div>
 
       <div class="servings" data-rice="0" role="group" aria-label="Number of people">
         <span class="servings-label">🍽 Cooking for how many people?</span><button type="button" data-n="2" aria-pressed="true">2</button><button type="button" data-n="4" aria-pressed="false">4</button><button type="button" data-n="6" aria-pressed="false">6</button><button type="button" data-n="10" aria-pressed="false">10</button><button type="button" data-n="20" aria-pressed="false">20</button><button type="button" data-n="30" aria-pressed="false">30</button>
@@ -85,6 +92,13 @@
         <a class="button-link" href="/">Find recipes with my ingredients →</a>
       </div>
 
+
+      <h2>Cook more with these ingredients</h2>
+      <ul class="ing-link-list">
+        <li><a href="/ingredients/potato.html">Potato recipes <small>(15)</small></a></li>
+        <li><a href="/ingredients/cauliflower.html">Cauliflower recipes <small>(4)</small></a></li>
+      </ul>
+
       <h2>More recipes you may like</h2>
       <ul class="related-list">
         <li><a href="/recipes/matar-paneer.html">Matar Paneer</a></li>
@@ -97,7 +111,7 @@
 
   <footer class="site-footer">
     A little inspiration for whatever is in your kitchen. <span>💚</span>
-    <br><a href="/">Home</a> · <a href="/recipes/">All recipes</a> · <a href="/recipes/party-food.html">Party food</a>
+    <br><a href="/">Home</a> · <a href="/recipes/">All recipes</a> · <a href="/ingredients/">By ingredient</a> · <a href="/recipes/party-food.html">Party food</a> · <a href="/saved.html">Saved</a>
   </footer>
   <script>
 (function () {
@@ -273,5 +287,6 @@
   } catch (err) {}
 })();
   </script>
+  <script src="/enna.js" defer></script>
 </body>
 </html>
