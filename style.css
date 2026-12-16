@@ -842,4 +842,4 @@ body {
 #cook-area[hidden]{display:none}
 @media (min-width:700px){.mode-cards{grid-template-columns:repeat(3,1fr)}}
 .tips-box{margin:26px 0;padding:16px 18px;border:2px solid var(--border);border-radius:16px;background:var(--green-soft)}
-.info-page h2{margin-top:22px}.info-page ul{padding-left:22px;line-height:1.7}.info-page p{line-height:1.65}.tips-box h2{margin-top:0}.tips-box p{margin:8px 0;line-height:1.6}
+.tamil-name{margin:-6px 0 10px;font-size:22px;font-weight:700;color:var(--green)}.info-page h2{margin-top:22px}.info-page ul{padding-left:22px;line-height:1.7}.info-page p{line-height:1.65}.tips-box h2{margin-top:0}.tips-box p{margin:8px 0;line-height:1.6}
