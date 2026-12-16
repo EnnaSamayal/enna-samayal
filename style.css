@@ -841,3 +841,5 @@ body {
 .mode-picker.picked .mode-cards{grid-template-columns:repeat(3,1fr)}.mode-picker.picked .mode-card strong{font-size:14px}
 #cook-area[hidden]{display:none}
 @media (min-width:700px){.mode-cards{grid-template-columns:repeat(3,1fr)}}
+.tips-box{margin:26px 0;padding:16px 18px;border:2px solid var(--border);border-radius:16px;background:var(--green-soft)}
+.tips-box h2{margin-top:0}.tips-box p{margin:8px 0;line-height:1.6}
